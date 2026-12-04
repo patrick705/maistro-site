@@ -1,0 +1,7 @@
+# Menu catalogue sample imagery
+
+Asset: `dist/assets/menu-catalogue-samples.png`
+Generated using the built-in image-generation tool. Displayed as labelled sample imagery; uploaded product photos take precedence.
+
+Prompt:
+Use case: product-mockup. Create ONE sprite atlas for a restaurant kiosk product catalogue: exactly 4 columns and 2 rows of equal square cells, total canvas 2:1 landscape. Each cell identical plain deep navy #102235 background, no visible dividers or borders, no text, no labels. All foods centered entirely inside their own cell with generous 15% padding, no crossing boundaries. Consistent premium studio food photography, eye level three-quarter view, soft highlights. Top row left to right: 1 classic single beef cheeseburger in brioche with lettuce pickles house sauce; 2 double smash beef cheeseburger with two patties; 3 crispy chicken burger with slaw; 4 loaded golden fries with cheese sauce crispy onions herbs in a small dark bowl. Bottom row left to right: 1 margherita pizza with basil whole round pizza on dark plate angled so fully visible; 2 vanilla milkshake in tall clear glass with whipped cream; 3 chilled red aluminium cola can, generic unbranded without lettering; 4 plant-based burger with lettuce tomato vegan sauce. No hands, no people, no typography. Sharp appetising food with natural texture. Perfectly uniform 4-by-2 cell arrangement for CSS background positioning.

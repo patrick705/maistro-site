@@ -1,0 +1,4 @@
+/* Website navigation already frames Live. Keep its own filters and menu controls. */
+.website-demo-embed .live-wall-active #topbar{display:none!important}
+.website-demo-embed .live-wall-active #main{padding-top:16px}
+@media(max-width:650px){.website-demo-embed .live-wall-active #main{padding-top:12px}}

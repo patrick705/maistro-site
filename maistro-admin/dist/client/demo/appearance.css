@@ -1,0 +1,58 @@
+.appearance-picker,.hq-scope .appearance-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-height:36px;padding:0 10px;border:1px solid currentColor;border-radius:7px;color:inherit;font:600 13px/1 system-ui;cursor:pointer}
+.appearance-picker svg{width:18px;height:18px}.appearance-picker:focus-within{outline:2px solid #32aba8;outline-offset:2px}
+.appearance-picker select,.hq-scope .appearance-picker select{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.app>.appearance-picker{position:fixed;right:12px;bottom:80px;z-index:32;background:Canvas;color:CanvasText}
+@media(max-width:760px){.appearance-picker span{display:none}.hq-scope .appearance-picker{width:36px;padding:0}.hq-scope label:not(.appearance-picker){min-width:0}.hq-scope label:not(.appearance-picker) select{max-width:min(38vw,155px)}}
+html[data-appearance=dark]{color-scheme:dark;--paper:#142225;--text:#e3eeee;--stroke:#465b60;--selected:#21615f;--selected-ink:#e6fffa}
+html[data-appearance=light]{color-scheme:light;--paper:#fff;--text:#172e34;--stroke:#b9cbcd;--selected:#caebe6;--selected-ink:#104b48}
+html:is([data-appearance=dark],[data-appearance=light]) :is(input,textarea,select,dialog,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-zoom a,.leaflet-control-attribution){background-color:var(--paper);color:var(--text);border-color:var(--stroke)}
+html:is([data-appearance=dark],[data-appearance=light]) :is(button.active,button.selected,button[aria-pressed=true],button[aria-current=page],.btn.primary){background-color:var(--selected)!important;color:var(--selected-ink)!important}
+html[data-appearance=dark] .london-chart .leaflet-tile-pane{filter:invert(.92) hue-rotate(178deg) saturate(.52) brightness(.88)}
+html[data-appearance=dark] .london-heat .leaflet-tile-pane{filter:grayscale(1) invert(.9) brightness(.85)}
+html[data-appearance=dark] .leaflet-control-attribution a{color:#8edbcf}
+
+/* Page surfaces use the active palette even when a view is rebuilt. */
+html[data-appearance=dark]{--canvas:#101b20;--raised:#203138;--secondary:#b1c6cb;--accent:#85ded0;--ink:#e3eeee;--bg:var(--canvas);--muted:var(--secondary);--line:var(--stroke)}
+html[data-appearance=light]{--canvas:#f6f9fa;--raised:#eef4f4;--secondary:#506871;--accent:#12675e;--ink:#172e34;--bg:var(--canvas);--muted:var(--secondary);--line:var(--stroke)}
+html[data-appearance]:not([data-appearance=classic]) :is(body,.app,#main,.plan-flow){background-color:var(--canvas);color:var(--text)}
+html[data-appearance]:not([data-appearance=classic]) :is(#sidebar,.hq-scope,#mobile-workspace-nav,.mobile-tools,.mobile-tools-panel,#dialog,#dialog .dialoghead,#dialog .dialogfoot){background:var(--paper);color:var(--text);border-color:var(--stroke)}
+html[data-appearance]:not([data-appearance=classic]) :is(.pf-intro,.pf-stream,.pf-move,.pf-footer,.pf-filters,.pf-step>span,#dialog .decision-recommendation,#dialog .decision-facts>div,#dialog .note){background:var(--paper);color:var(--text);border-color:var(--stroke)}
+html[data-appearance]:not([data-appearance=classic]) :is(.pf-story h3,.pf-facts b,.pf-progress strong,#dialog h2,#dialog h3){color:var(--text)}
+html[data-appearance]:not([data-appearance=classic]) :is(.pf-intro p,.pf-story p,.pf-story small,.pf-progress small,.pf-meta small,.pf-action small,.pf-action>span,.pf-filters button,.pf-footer,#dialog .muted,#dialog .decision-facts small){color:var(--secondary)}
+html[data-appearance]:not([data-appearance=classic]) :is(.pf-meta>span,.pf-action>b,.pf-story summary,.pf-step>span,.pf-filters button.selected){color:var(--accent)}
+html[data-appearance]:not([data-appearance=classic]) .pf-progress circle{stroke:var(--stroke)}
+html[data-appearance]:not([data-appearance=classic]) .pf-progress circle+circle{stroke:var(--accent)}
+html[data-appearance]:not([data-appearance=classic]) .pf-action button{background:var(--selected);color:var(--selected-ink)}
+@media(max-width:760px){.hq-scope .appearance-picker{font-size:11px;width:55px;padding:0 3px;gap:0}.appearance-picker span{display:inline}.hq-scope .appearance-picker svg{display:none}.hq-scope label:not(.appearance-picker) select{max-width:min(33vw,150px)}}
+
+/* Intel navigation uses an underline; keep each label on the same baseline. */
+:is(.ir-page,.mobile-tools-panel) .ir-tabs{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:4px;
+  max-width:100%;margin:0 0 6px;padding:0;overflow-x:auto;
+}
+:is(.ir-page,.mobile-tools-panel) .ir-tabs>button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;min-height:44px;padding:0 10px;
+  font-size:14px;line-height:1.2;border:0;border-radius:4px;
+}
+html[data-appearance] :is(.ir-page,.mobile-tools-panel) .ir-tabs>button:is(.active,[aria-current=page]){
+  background:transparent!important;color:var(--accent,#176c67)!important;
+  font-weight:650;
+}
+.ir-tabs>button:is(.active,[aria-current=page])::after{
+  content:'';position:absolute;inset:auto 10px 1px;height:2px;
+  border-radius:2px;background:currentColor;pointer-events:none;
+}
+
+#main:has(.ss-setup){--stock-on:#10796e;--stock-risk:#a35312;--stock-plan:#704bad;--stock-in:#2768a5}
+html[data-appearance=dark] #main:has(.ss-setup){--stock-on:#76dbc7;--stock-risk:#ffb870;--stock-plan:#c7a8fa;--stock-in:#8ec5ff}
+#main:has(.ss-setup) .mx-kpis>div{border-inline-start:4px solid var(--tone);background:color-mix(in srgb,var(--tone) 9%,transparent)}
+#main:has(.ss-setup) .mx-kpis>div:nth-child(1){--tone:var(--stock-on)}
+#main:has(.ss-setup) .mx-kpis>div:nth-child(2){--tone:var(--stock-risk)}
+#main:has(.ss-setup) .mx-kpis>div:nth-child(3){--tone:var(--stock-plan)}
+#main:has(.ss-setup) .mx-kpis>div:nth-child(4){--tone:var(--stock-in)}
+#main:has(.ss-setup) .mx-kpis strong{color:var(--tone);font-variant-numeric:tabular-nums}
+#main:has(.ss-setup) .stock-quantity{color:var(--stock-on);font-weight:700}
+#main:has(.ss-setup) .stock-empty{color:var(--stock-risk)}
+#main:has(.ss-setup) .stock-value{color:var(--stock-in)}
+.cl-card:has(.cl-meter) .cl-meter i{background:#38aa94}

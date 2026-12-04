@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maistro · London Admin</title><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#102e36}</style></head><body><iframe title="Maistro London Admin" src="../demo/index.html?scope=group#home"></iframe><script>
+function openSharedNotes(){
+  const prefix='#presenter-notes=';
+  if(!location.hash.startsWith(prefix))return;
+  const receive=document.querySelector('iframe').contentWindow.receivePresenterNotes;
+  if(receive)receive(location.hash.slice(prefix.length));
+}
+document.querySelector('iframe').addEventListener('load',openSharedNotes);
+window.addEventListener('hashchange',openSharedNotes);
+openSharedNotes();
+document.addEventListener('keydown',event=>{
+  if(event.key.toLowerCase()!=='p'||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.repeat)return;
+  const frame=document.querySelector('iframe');
+  if(frame.contentWindow.presentationAtPointer?.()){event.preventDefault();frame.focus();}
+});
+</script></body></html>

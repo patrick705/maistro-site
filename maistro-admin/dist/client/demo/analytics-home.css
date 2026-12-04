@@ -1,0 +1,16 @@
+.ah-kpis,.ah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.ah-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ah-kpis>.card,.ah-card{min-width:0;padding:16px;border-radius:14px}
+.ah-kpis>.card{border-top:3px solid var(--accent)}
+.ah-kpis strong{display:block;font-size:clamp(1.15rem,3vw,1.8rem);line-height:1.35;font-variant-numeric:tabular-nums}
+.ah-card h2{margin:0 0 16px;font-size:1.1rem}
+.ah-bars{height:130px;display:flex;align-items:end;gap:3px;border-bottom:1px solid currentColor;margin-bottom:28px;background:repeating-linear-gradient(to top,transparent 0 31px,#82999e30 31px 32px)}
+.ah-col{height:100%;flex:1;min-width:0;position:relative;display:flex;align-items:end}
+.ah-col i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(to top,#2784c9,#39d5b3)}
+.ah-col small{position:absolute;top:100%;font-size:.68rem;white-space:nowrap;margin-top:3px}
+.ah-card details summary{font-size:.82rem;cursor:pointer}
+.ah-ribbon{display:flex;height:18px;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.ah-line,.ah-rank div{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:5px 0}
+.ah-line span{flex:1}.ah-line span i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}
+.ah-line small{min-width:4ch;text-align:right}.ah-rank{margin:10px 0}.ah-rank i{display:block;height:7px;border-radius:6px}
+@media(max-width:720px){.ah-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ah-grid{grid-template-columns:minmax(0,1fr)}}

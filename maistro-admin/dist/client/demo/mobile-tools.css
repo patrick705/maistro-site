@@ -1,0 +1,15 @@
+.mobile-tools{display:none}
+@media(max-width:760px){
+.has-mobile-tools .mobile-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:sticky;top:0;z-index:24;background:#f4f7f8;padding:4px 10px;border-bottom:1px solid #d5e0e2}
+.has-mobile-tools .mobile-tools>button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:40px;padding:0 6px;border:1px solid #bdcfd0;border-radius:8px;background:#fff;color:#194748;font:650 13px/1 system-ui}
+.mobile-tools>button svg{width:16px;height:16px}.mobile-tools>button[aria-expanded=true]{background:#14595a;color:#fff}.mobile-tools>button:disabled{opacity:.48}
+.mobile-tools-panel{position:absolute;inset:calc(100% + 2px) 10px auto;max-height:58dvh;overflow:auto;overscroll-behavior:contain;padding:12px;background:white;color:#193e49;border:1px solid #bccfd0;border-radius:10px;box-shadow:0 9px 24px #102e3629}
+.mobile-tools-panel[hidden]{display:none!important}
+.mobile-tools-panel :is(.ir-tabs,.mx-tabs,.lg-tabs,.ss-setup,.actions,.st-launch,.report-actions,.report-options){display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:4px 0;overflow:visible}
+.mobile-tools-panel .ir-open-mobile{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;padding:6px 0}
+.mobile-tools-panel select{min-width:0;max-width:100%}.mobile-tools-panel .report-date .bd-tools{position:static;width:auto;max-width:100%}.mobile-tools-panel .st-launch>div,.mobile-tools-panel .ss-setup>span,.mobile-tools-panel .report-width-control{display:none!important}
+.has-mobile-tools.hq-workspace #topbar{display:none!important}
+.has-mobile-tools .hq-scope{min-height:40px;padding:2px 10px;gap:6px}.has-mobile-tools .hq-scope strong{font-size:13px}.has-mobile-tools .hq-scope select{min-height:34px;max-width:46vw;font-size:13px}
+.has-mobile-tools #main{padding-top:7px}.has-mobile-tools #main .pagehead,.has-mobile-tools .finance-head{margin:0 0 6px;padding:0;min-height:0}.has-mobile-tools #main .pagehead h1,.has-mobile-tools .finance-head h1{font-size:20px;line-height:1.25;margin:0}
+.has-mobile-tools .finance-head details:empty,.has-mobile-tools .finance-head details:has(>summary:only-child){display:none}
+}

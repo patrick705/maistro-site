@@ -1,0 +1,35 @@
+.hq-scope>.maistro-screen-button{margin-left:auto;color:white;border-color:#587581;background:#193e49}.hq-scope>.maistro-screen-button:hover{background:#285562}.hq-workspace #topbar .maistro-screen-button,.hq-workspace .wm-subheader .maistro-screen-button,.hq-workspace .report-width-control,.hq-workspace .finance-page [onclick="financeToggle(this)"]{display:none!important}.maistro-fullscreen .ir-open-workspace{grid-template-columns:minmax(0,1fr)}.maistro-fullscreen .ir-open-index,.maistro-fullscreen .ir-open-mobile{display:none}
+.workforce-roster{min-width:0;container-type:inline-size}.roster-controls,.roster-controls>div{display:flex;align-items:center;gap:4px}.roster-controls{gap:8px;flex-wrap:wrap;margin:5px 0 9px}.roster-controls button,.roster-controls select,.roster-controls summary{font:inherit;font-size:14px;border:1px solid #b5c9cc;border-radius:6px;padding:6px 11px;background:white;color:#193e49;cursor:pointer}.roster-controls button[aria-pressed=true]{color:white;background:#154c52}.roster-controls details[open]{flex-basis:100%}.roster-controls summary{width:fit-content}.workforce-roster .mx-roster{table-layout:fixed;width:100%;min-width:0!important}.workforce-roster .mx-roster :is(td,th){min-width:0!important;padding:4px;white-space:normal;overflow-wrap:anywhere}.workforce-roster .mx-roster :is(td,th):first-child{width:18%}.workforce-roster.day-view .mx-roster :is(td,th):first-child{width:46%}.workforce-roster .mx-roster .shift{width:100%;min-width:0!important;min-height:36px;padding:5px 2px;white-space:normal;font-size:13px;font-variant-numeric:tabular-nums}.workforce-roster .mx-roster small{display:block;font-size:11px;line-height:1.2}.workforce-roster .mx-roster .group td{padding:3px 6px}.workforce-roster .tablewrap{max-height:65dvh;overflow:auto}.maistro-fullscreen .workforce-roster .tablewrap{max-height:78dvh}.workforce-roster thead th{position:sticky;top:0;z-index:1;background:#eef5f5}.workforce-roster .sh-weeknav{margin:0;padding:4px 0}.workforce-roster .mx-kpis{margin-top:12px}@container(max-width:680px){.workforce-roster.week-view .shift small,.workforce-roster.week-view tbody td:first-child small{display:none}.workforce-roster.week-view .mx-roster .shift{font-size:11px}}
+
+.workspace-header{display:contents}
+@media(min-width:901px){
+  .hq-workspace .workspace-header{display:flex;align-items:stretch}
+  .hq-workspace .workspace-header .hq-scope{flex:1;min-width:0;padding:4px 12px;gap:8px}
+  .hq-workspace .workspace-header #topbar{flex:none;height:auto;padding:4px 12px 4px 4px}
+  .hq-workspace .workspace-header #topbar .breadcrumb{display:none}
+  .hq-workspace .workspace-header #topbar .topright{gap:8px}
+  .hq-workspace #main{padding-top:8px}
+  .hq-workspace .wm-header{min-height:38px;row-gap:5px}
+  .hq-workspace .wm-title h1{font-size:clamp(24px,2vw,30px)}
+  .hq-workspace .wm-subheader{min-height:22px;margin:2px 0 5px}
+  .hq-workspace .wm-subheader button{min-height:22px;padding-block:1px}
+}
+@media(max-width:900px){
+  .hq-workspace .workspace-header #topbar{height:auto;min-height:38px;padding-block:0}
+  .hq-workspace #main{padding-top:7px}
+  .hq-workspace.live-wall-active .wm-header{row-gap:5px}
+  .hq-workspace.live-wall-active .wm-subheader{margin:3px 0 6px}
+}
+
+.hq-workspace .workspace-header .breadcrumb{display:none}
+.hq-workspace #main .pagehead{margin-bottom:8px}
+.hq-workspace .plan-flow .pf-intro{padding:6px 0;gap:12px}
+.hq-workspace .plan-flow .pf-intro p{margin:0}
+.hq-workspace .plan-flow .pf-reviewed{font-size:14px;white-space:nowrap}
+.hq-workspace .fd-page .fc-toolbar{margin-bottom:8px;gap:8px}
+@media(min-width:1100px){
+  .hq-workspace .fd-page{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+  .hq-workspace .fd-page>*{grid-column:1/-1;min-width:0}
+  .hq-workspace .fd-page>.pagehead{grid-column:1;grid-row:1}
+  .hq-workspace .fd-page>.fc-toolbar{grid-column:2;grid-row:1}
+}

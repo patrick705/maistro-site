@@ -1,0 +1,42 @@
+/* Tighter workspace chrome, without reducing input or tap-target sizes. */
+body.compact-workspace #topbar{height:56px;padding-inline:26px}
+#main.compact-sections{padding-top:18px;padding-bottom:30px}
+.compact-sections .pagehead{gap:12px;margin-bottom:14px;align-items:center}
+.compact-sections .pagehead h1{font-size:26px;line-height:1.2;letter-spacing:-.6px}
+.compact-sections .pagehead p{font-size:12px;margin-top:5px;line-height:1.4}
+.compact-sections .pagehead p:empty{display:none}
+.compact-sections .pagehead>.actions{gap:7px;flex-wrap:wrap;justify-content:flex-end;margin-top:0}
+.compact-sections .pagehead>.actions>.actions{display:contents}
+.compact-sections .pagehead .btn{min-height:40px;padding:9px 12px;font-size:12px}
+.compact-sections .mx-tabs{margin-bottom:14px;padding-bottom:6px;gap:4px}
+.compact-sections .mx-tabs button{padding:9px 12px;min-height:40px;font-size:13px}
+.compact-sections .mx-headline{margin-bottom:12px;gap:12px}
+.compact-sections .mx-headline h2{font-size:21px;line-height:1.25}
+.compact-sections .mx-headline p{margin-top:4px;font-size:13px}
+.compact-sections .pagehead .kb-channel{font-size:11px;gap:4px;min-width:155px}
+.compact-sections .pagehead .kb-channel select{min-height:40px;padding:8px 10px}
+.compact-sections .kb-search{margin-bottom:12px}
+.compact-sections .pb-toolbar{margin:10px 0 14px}
+.compact-sections .md-toolbar{margin-bottom:12px;gap:12px}
+.compact-sections .md-toolbar h2{display:none}
+.compact-sections .sh-weeknav{padding:10px 12px;margin-bottom:12px;gap:10px}
+.compact-sections .dc-filters{padding:10px 12px;margin-bottom:12px;gap:10px}
+.compact-sections .ir-tabs{margin-bottom:12px}
+.compact-sections .ir-breadcrumb{margin-bottom:8px}
+.compact-sections .pf-intro{padding:8px 0 16px;gap:16px}
+.compact-sections .pf-kicker,.compact-sections .pf-intro h2{display:none}
+.compact-sections .pf-intro p{margin:0;font-size:15px}
+.compact-sections .pf-progress{width:90px;height:90px}
+@media(max-width:680px){
+ body.compact-workspace #topbar{height:52px;padding-inline:15px}
+ #main.compact-sections{padding-top:14px}
+ .compact-sections .pagehead{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+ .compact-sections .pagehead h1{font-size:23px}
+ .compact-sections .pagehead>.actions{width:100%;justify-content:flex-start;gap:7px}
+ .compact-sections .pagehead .btn{min-height:44px}
+ .compact-sections .mx-tabs{margin-bottom:12px}
+ .compact-sections .mx-tabs button{min-height:44px}
+ .compact-sections .pagehead .kb-channel{flex:1;min-width:145px}
+ .compact-sections .sh-weeknav{gap:8px}
+ .compact-sections .pf-progress{width:76px;height:76px}
+}

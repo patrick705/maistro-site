@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maistro Marketing · Activation guide</title><style>body{font:15px/1.7 system-ui;background:#f3f7f9;color:#173445;margin:0}main{max-width:850px;margin:auto;padding:32px 24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#167d8d}h1{font-size:30px}</style><main><a href="/demo/#marketing">← Marketing</a><h1>Marketing activation guide</h1><p>Prototype delivered. Live messaging remains locked.</p><pre># Maistro Marketing - activation handover
+
+## Shipped in this prototype
+
+The Marketing workspace extends the existing global CRM/menu application, not a separate app. Ten compact, responsive screens: overview, Maistro brain, campaigns, templates, journeys, audiences, channels, reports, health, controls. Native drag-and-drop email block editing has tap-to-add and move-up/down alternatives. No paid editor service was added. Email exports table-based HTML with inline styles and a plain-text alternative; these are drafts, not inbox-tested production templates. Product cards use the existing menu&#x27;s images, prices, recipe cost and stock. Preview links use example.com and must be replaced.
+
+The local Maistro composer and opportunity engine are deterministic demos, not connected generative AI. UI exposes customer-specific journey steps, simulated engagement cancellation, stock/capacity/margin/budget/consent gates, shared contact caps, SMS segment estimates, suppression, preferences and audit. Historical performance is explicitly sample data; simulated steps never count as real sends or delivery.
+
+D1 stores the fixed owner-private demo workspace, including draft campaigns, templates, journeys, simulation queue and audit. Optimistic revisions reject conflicting saves. Browser backup and draft export remain available if storage fails. The provider endpoint returns 503 and cannot verify domains or send messages. It contains no credentials or transport. No live campaigns, DNS, service purchases or autopilot activation were performed.
+
+## Activation requirements
+
+1. **Business authentication and permissions:** connect the actual Maistro identity service. Derive business ID, venue scope and roles on the server from a verified session. The current Site&#x27;s owner-only hosting protects a single shared demo; it is NOT staff-level multitenant authorization. Replace the fixed demo endpoint with tenant-partitioned tables and server commands. Enforce design, audience, channel, approval, send and autopilot permissions separately. Do not accept browser role/tenant flags as authority. Keep live transport locked until this is complete.
+2. **AWS email:** choose a region (eu-west-1 is proposed for the Irish example; confirm residency and feature availability). Provision least-privilege server credentials or an assumable IAM role for SES v2. Use Amazon SES, NOT Amazon Pinpoint. Create separate marketing configuration sets and event destinations; provision SES tenants per restaurant business where suitable. Associate identities and configuration sets, enable tenant-level suppression and include the tenant name in send requests. Configure reputation alarms and pause unhealthy tenants. Keep transactional traffic separate.
+3. **Production approval and limits:** request SES production access in the selected region and inspect actual daily and per-second limits. Identity verification and sandbox status are regional. Populate UI limits from GetAccount, never a guessed quota. Set approved budgets, contact caps and rate limits below provider limits. Real tests and live sends require explicit authorization after activation.
+4. **DNS and identities:** SES issues actual Easy DKIM CNAME records. Customer adds them at their DNS provider. Configure a dedicated MAIL FROM subdomain with the region-specific MX and SPF TXT record. Review existing SPF/DMARC policies and alignment before changes; do not blindly add duplicate SPF records. UI DKIM tokens are placeholders and must NEVER be published. DMARC `p=none` shown in the demo is a monitoring example, not a universal final policy. Add sender display name, verified sender address, monitored reply-to and postal business address. Only server-observed verification can produce Ready. Authentication is not whitelisting and does not guarantee inbox placement.
+5. **SMS:** evaluate AWS End User Messaging SMS for recipient countries, origination identities, sender/brand registration, production access and spend limits. Implement two-way STOP/HELP handling or a supported opt-out path for the identity type. Respect provider opt-out lists plus Maistro suppressions. Do not infer SMS eligibility from email. Replace the illustrative €0.08/segment with destination/provider pricing, taxes and fees. Provider acceptance is not delivery.
+6. **Push:** connect the actual restaurant app using APNs/FCM, or web push with VAPID keys, service worker and subscriptions. Store credentials only on the server. Collect per-device permission, expire invalid tokens and record app opens/clicks only when instrumentation is present. No app tokens or production push infrastructure exist in this prototype.
+7. **Generative AI:** provide the chosen server-side model endpoint, credentials, data retention policy, tool schemas and usage budget. Minimise customer data in prompts. Model output proposes a typed campaign; deterministic rules remain authoritative. Never grant model output direct provider access or allow it to weaken consent, margin, approval or budget checks.
+8. **Customer and operational sources:** replace sample CRM consent with append-only evidence (source, channel, scope, timestamp, policy version), confirmed addresses/numbers/tokens and real orders. Connect live sales/forecast snapshots, recipe/packaging availability, product margin, opening hours, kitchen/staff/driver capacity and events. Use fresh snapshots; stale or missing required signals fail closed. Choose direct ordering URLs, discount validity and fulfilment limits. Honour offers already delivered if later sends pause.
+9. **Durable execution:** deploy an authenticated worker and queue/scheduler in an approved region (for example SQS + EventBridge Scheduler + Lambda alongside SES). D1 stores demo state only; its local simulation is not a background production scheduler. Use the schema/contract below and `server/marketing/contracts.ts` as a handover. Secure provider event ingestion, retries, rate reservations, DLQ recovery, tokenised preference endpoints and email one-click unsubscribe are required before enabling transport.
+10. **Final validation:** render templates in target email clients; replace placeholders; run consent/suppression/tenant/role tests, provider sandbox tests, retry/duplicate/unknown-outcome tests, preference/STOP tests and load tests. Validate desktop/mobile in a real browser and real assistive technology. Obtain explicit per-venue autopilot approval and explicit live-send confirmation. Do not enable it merely by saving demo controls.
+
+## Production data and command contracts
+
+Every row includes server-derived tenant_id. Composite foreign keys must prevent references across businesses. Recommended tables:
+
+- campaign_versions(tenant_id, campaign_id, version, immutable content/audience/offer snapshot, approval_hash, approver, status)
+- consent_events(tenant_id, contact_id, channel, scope, source, policy_version, occurred_at, eligibility); suppression entries independent of campaign status
+- journey_instances(tenant_id, instance_id, customer_id, campaign_version, trigger_event_id UNIQUE within tenant, state)
+- message_jobs(tenant_id, job_id, instance_id, step, recipient_id, channel, due_at, state, attempts, lease_until, provider_message_id, payload_hash); UNIQUE(tenant_id, instance_id, step, recipient_id)
+- usage_reservations(tenant_id, venue_id, local_day, job_id UNIQUE, reserved_cost, actual_cost, state)
+- contact_windows(tenant_id, contact_id, time_window, reserved_count, actual_count) for shared caps
+- provider_events(tenant_id, provider, provider_event_id, payload_hash, received_at); UNIQUE(tenant_id, provider, provider_event_id)
+- engagement_events(tenant_id, order_id/click_id/redemption_id, contact_id, campaign_version, occurred_at), attribution UNIQUE(tenant_id, order_id)
+- audit_events(tenant_id, actor_id, command, entity_version, before_hash, after_hash, reason, occurred_at)
+
+Command boundaries: save draft; request approval; approve immutable version; schedule approved version; pause/cancel unsent jobs; configure/approve autopilot policy; ingest verified provider event; update consent. Editing approved content invalidates approval. The UI demo role picker is never a server permission source.
+
+### Worker transaction and duplicate prevention
+
+1. Claim a due job with a compare-and-swap lease. Check approved campaign hash and current tenant policy. Snapshot eligibility, latest engagement, suppressions, customer timezone, frequency, budget, product price/availability, stock, capacity and business hours immediately before send.
+2. Atomically reserve cost and recipient cap in the same transaction as the transition to dispatching. Respect daily business timezone and shared contact limits. Mark skipped with a reason; pause remaining jobs on operational/budget/reputation stops.
+3. Use a stable internal idempotency key. Provider APIs do not all guarantee idempotent sends. An ambiguous timeout after dispatch MUST become `outcome_unknown`, never an automatic blind resend. Reconcile provider message events or require operator resolution. Retry only confirmed pre-acceptance transient failures using capped exponential backoff and jitter; permanently invalid recipients are suppressed. Dead-letter exhausted failures.
+4. Store provider acceptance separately from delivery. Reconcile reserved versus billed cost. Signature-verified, deduplicated delivery/bounce/complaint/opt-out events update state idempotently even out of order.
+5. Engagement cancels pending follow-ups transactionally across channels for the journey. Unsubscribe/suppression cancels applicable pending jobs across campaigns. A claimed job must recheck just before dispatch. Never promise recall once a provider accepted the message.
+
+### Event security
+
+For SNS HTTPS events, verify AWS signatures/certificate origins and allowlisted TopicArn; validate subscription confirmation against expected topic rather than fetching arbitrary supplied URLs. Queue delivery with restricted IAM is preferable. For other providers, verify their webhook signatures and timestamp replay window. Resolve tenant from trusted provider identity/configuration mapping, not from an untrusted payload tenant field. Persist event ID uniqueness before effects. Do not expose a public unauthenticated endpoint that can manufacture delivered/click events.
+
+### Preferences and unsubscribe
+
+Provide signed recipient-scoped preference tokens, email List-Unsubscribe and List-Unsubscribe-Post headers (RFC 8058) or appropriate SES subscription management, and a human-readable unsubscribe link. One-click POST must be idempotent and not require login. GET link previews must not unsubscribe someone silently. Tokens identify only intended business/channel scope. SMS opt-out and push token revocation feed the same eligibility layer. Re-consent needs new evidence; managers cannot clear a complaint/bounce suppression casually.
+
+### Attribution, A/B and holdouts
+
+The deterministic engine deduplicates orders and chooses the last eligible click within seven days. Real attribution needs immutable order IDs, refunds, campaign version and timestamps. Keep revenue and discounts on a consistent tax/net basis. Current sample contribution subtracts discounts, recipe stock (28%), variable labour (12%), payment fees (1.8%) and message costs; not accounting profit.
+
+Demo A/B uses small alternating arms and budget/size limits, suitable only to inspect the workflow. Production requires stable random assignment, mutually exclusive arms, consistent offer inventory, predeclared conversion metric, observation window and a statistically defensible stopping rule. No winner is declared from this dataset. Demo holdouts exclude a deterministic portion; production needs randomised comparable controls, spillover analysis and confidence intervals before incremental-lift claims. Opens are indicative, never reliable proof of engagement.
+
+## Verification performed
+
+Automated VM tests render all ten sections, exercise block movement/email exports, journey reordering, CSV quoting, URL sanitisation and role previews. Engine tests cover tenant separation, suppressions/consent, budgets/frequency/quiet hours, stock/capacity/margin stops, SMS encoding, duplicate enqueue/event rejection, engagement cancellation and attribution deduplication. D1 tests cover persistence, revision conflicts, fixed demo namespace, cross-origin write rejection and rejecting manufactured live job statuses. Existing stock/customisation regressions are run before publication.
+
+Browser automation is unavailable in this environment; visual desktop/mobile interaction and email-client rendering have NOT been browser-verified. Responsive layouts and generated UI flows were checked in code. No real voice, message, delivery, DNS verification or background production execution is claimed.
+
+## Official implementation references
+
+- SES production access: https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html
+- SES regional limits: https://docs.aws.amazon.com/ses/latest/dg/quotas.html
+- SES identity setup: https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html
+- SES tenant suppression: https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list-tenant-level.html
+- Tenant suppression configuration: https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list-tenant-level-configure.html
+- One-click unsubscribe: https://aws.amazon.com/blogs/messaging-and-targeting/using-one-click-unsubscribe-with-amazon-ses/
+- AWS End User Messaging SMS setup: https://docs.aws.amazon.com/sms-voice/latest/userguide/getting-started.html
+- SMS registration: https://docs.aws.amazon.com/sms-voice/latest/userguide/registration-help.html
+</pre></main></html>

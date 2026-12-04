@@ -1,0 +1,15 @@
+.menu-link-preview-note{margin:0 0 14px;padding:11px 14px;border:1px solid #3c6966;border-radius:10px;background:#12342f;color:#addbd1;font-size:12px;line-height:1.55}
+.menu-link-preview-note.is-imported{border-color:#328a75;background:linear-gradient(110deg,#123b35,#102a2f);color:#c3eee2}
+.menu-import-kitchen-preview{margin:0 0 16px;padding:18px;border-color:#345d5e;background:linear-gradient(135deg,#162b35,#10242d)}
+.imported-kitchen-heading{margin-bottom:8px}
+.imported-kitchen-heading h2{margin:5px 0 0;color:#f1f7f5;font-size:19px}
+.imported-kitchen-intro,.imported-kitchen-footnote{color:#9eb2b6;font-size:12px;line-height:1.55}
+.imported-kitchen-intro{margin:0 0 14px}
+.imported-kitchen-footnote{margin:12px 0 0}
+.menu-import-kitchen-preview .tablewrap{overflow-x:auto}
+.menu-import-kitchen-preview table{min-width:640px}
+.menu-import-kitchen-preview th{color:#89a0a5}
+.menu-import-kitchen-preview td{color:#d8e6e4}
+.menu-import-kitchen-preview .imported-kitchen-name{font-weight:700;color:#f5f8f6}
+.menu-import-kitchen-preview .imported-kitchen-price{font-weight:700;color:#8de2d2}
+@media(max-width:760px){.menu-link-preview-note{font-size:10px;padding:10px 12px}}

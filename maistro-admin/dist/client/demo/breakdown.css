@@ -1,0 +1,14 @@
+.bd-scroll{overflow:auto;max-height:72vh;border:1px solid #cad6db;border-radius:10px;background:white;color:#132e38}
+.bd-scroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.bd-scroll th,.bd-scroll td{padding:9px 12px;text-align:right;border-bottom:1px solid #dce5e8;white-space:nowrap;color:inherit;background:#fff}
+.bd-scroll th:first-child{position:sticky;left:0;text-align:left;max-width:180px;white-space:normal}
+.bd-scroll thead{position:sticky;top:0;z-index:2}.bd-scroll thead th{background:#183747;color:white;text-align:center}
+.bd-scroll .bd-total>*{background:#e5f4f1;font-weight:700}.bd-scroll .bd-section th{background:#d6e5eb}
+.bd-detail{display:none}.bd-expanded .bd-detail{display:table-row}
+.bd-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0}.bd-filters label{display:grid;gap:3px}.bd-filters input,.bd-filters button,.bd-scroll button{padding:7px;border-radius:5px;font:inherit}.ir-open-data:has(.bd-scroll){min-width:0}
+.report-expand,.bd-tools button{border:1px solid #a7bec6;border-radius:8px;background:#fff;color:#183a46;padding:9px 13px;font:600 14px system-ui;cursor:pointer}
+.report-expand{float:right;margin:4px 0 8px 12px}.report-expand span+span,.report-expanded .report-expand span:first-child{display:none}.report-expanded .report-expand span+span{display:inline}
+.report-expanded .ir-open-data{position:fixed!important;inset:0!important;z-index:10000;overflow:auto;background:#f6fafb;color:#163442;padding:clamp(12px,2.4vw,36px);width:100%;height:100dvh;box-sizing:border-box}
+.bd-tools{clear:both;border:1px solid #c9dade;border-radius:12px;padding:12px;background:#f4faf9;margin:12px 0 16px}
+.bd-presets{display:flex;flex-wrap:wrap;gap:6px}.bd-tools button[aria-pressed=true]{background:#134a51;color:white}.bd-filters{margin-bottom:0;color:#21434e}.bd-filters input{background:#fff;color:#183a46;border:1px solid #b5c9cc}
+.bd-scroll thead th{padding-top:12px;padding-bottom:12px}.bd-scroll tr:not(.bd-total):not(.bd-section):hover td{background:#f0f8f8}
