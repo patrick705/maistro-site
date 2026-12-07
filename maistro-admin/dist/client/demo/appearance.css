@@ -4,7 +4,7 @@
 .app>.appearance-picker{position:fixed;right:12px;bottom:80px;z-index:32;background:Canvas;color:CanvasText}
 @media(max-width:760px){.appearance-picker span{display:none}.hq-scope .appearance-picker{width:36px;padding:0}.hq-scope label:not(.appearance-picker){min-width:0}.hq-scope label:not(.appearance-picker) select{max-width:min(38vw,155px)}}
 html[data-appearance=dark]{color-scheme:dark;--paper:#142225;--text:#e3eeee;--stroke:#465b60;--selected:#21615f;--selected-ink:#e6fffa}
-html[data-appearance=light]{color-scheme:light;--paper:#fff;--text:#172e34;--stroke:#b9cbcd;--selected:#caebe6;--selected-ink:#104b48}
+html[data-appearance=light]{color-scheme:light;--paper:#fff;--text:#172e34;--stroke:#ced8e2;--selected:#e8eff8;--selected-ink:#193f65}
 html:is([data-appearance=dark],[data-appearance=light]) :is(input,textarea,select,dialog,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-zoom a,.leaflet-control-attribution){background-color:var(--paper);color:var(--text);border-color:var(--stroke)}
 html:is([data-appearance=dark],[data-appearance=light]) :is(button.active,button.selected,button[aria-pressed=true],button[aria-current=page],.btn.primary){background-color:var(--selected)!important;color:var(--selected-ink)!important}
 html[data-appearance=dark] .london-chart .leaflet-tile-pane{filter:invert(.92) hue-rotate(178deg) saturate(.52) brightness(.88)}
@@ -13,7 +13,7 @@ html[data-appearance=dark] .leaflet-control-attribution a{color:#8edbcf}
 
 /* Page surfaces use the active palette even when a view is rebuilt. */
 html[data-appearance=dark]{--canvas:#101b20;--raised:#203138;--secondary:#b1c6cb;--accent:#85ded0;--ink:#e3eeee;--bg:var(--canvas);--muted:var(--secondary);--line:var(--stroke)}
-html[data-appearance=light]{--canvas:#f6f9fa;--raised:#eef4f4;--secondary:#506871;--accent:#12675e;--ink:#172e34;--bg:var(--canvas);--muted:var(--secondary);--line:var(--stroke)}
+html[data-appearance=light]{--canvas:#f5f7fa;--raised:#eef2f6;--secondary:#4e6275;--accent:#285a85;--ink:#172e34;--bg:var(--canvas);--muted:var(--secondary);--line:var(--stroke)}
 html[data-appearance]:not([data-appearance=classic]) :is(body,.app,#main,.plan-flow){background-color:var(--canvas);color:var(--text)}
 html[data-appearance]:not([data-appearance=classic]) :is(#sidebar,.hq-scope,#mobile-workspace-nav,.mobile-tools,.mobile-tools-panel,#dialog,#dialog .dialoghead,#dialog .dialogfoot){background:var(--paper);color:var(--text);border-color:var(--stroke)}
 html[data-appearance]:not([data-appearance=classic]) :is(.pf-intro,.pf-stream,.pf-move,.pf-footer,.pf-filters,.pf-step>span,#dialog .decision-recommendation,#dialog .decision-facts>div,#dialog .note){background:var(--paper);color:var(--text);border-color:var(--stroke)}
@@ -56,3 +56,34 @@ html[data-appearance=dark] #main:has(.ss-setup){--stock-on:#76dbc7;--stock-risk:
 #main:has(.ss-setup) .stock-empty{color:var(--stock-risk)}
 #main:has(.ss-setup) .stock-value{color:var(--stock-in)}
 .cl-card:has(.cl-meter) .cl-meter i{background:#38aa94}
+
+
+/* Light workspace navigation and Live charts */
+html[data-appearance=light] :is(#sidebar .logo,.cs-maistro),
+html[data-appearance=light] :is(#sidebar .logo,.cs-maistro) span{color:#203247}
+html[data-appearance=light] #sidebar :is(.navitem,.ir-index-report).active{
+  background:var(--selected)!important;color:var(--selected-ink)!important;
+  box-shadow:inset 3px 0 #396a96;font-weight:650;
+}
+html[data-appearance=light] #sidebar .navitem.active .icon{color:inherit}
+html[data-appearance=light] .btn.primary{
+  background:#244c70!important;color:white!important;border-color:#244c70;
+}
+html[data-appearance=light] .lw-shell{
+  --lw-blue:#245e97;--lw-mint:#096c75;--lw-muted:#4e6275;--lw-line:#ced8e2;
+  --sales-grid:#dae2ea;--sales-now:#79909e;
+}
+html[data-appearance=light] .lw-shell .lw-card{
+  background-color:white;border-color:#ced8e2;
+}
+html[data-appearance=light] .lw-chart text{fill:#4e6275}
+html[data-appearance=light] .lw-chart polyline,
+html[data-appearance=light] .lw-chart path[stroke-dasharray]{stroke:var(--lw-blue)}
+html[data-appearance=light] .lw-chart polyline[stroke="#79efd0"]{stroke:var(--lw-mint)}
+html[data-appearance=light] .lw-chart circle[fill="#79efd0"]{fill:var(--lw-mint)}
+html[data-appearance=light] .lw-chart line{stroke:var(--sales-grid)}
+html[data-appearance=light] .lw-chart line[stroke-dasharray]{stroke:var(--sales-now)}
+html[data-appearance=light] .lw-chart stop[stop-color="#79efd0"]{stop-color:var(--lw-mint)}
+html[data-appearance=light] .lw-chart stop[stop-color="#84d6ff"]{stop-color:var(--lw-blue)}
+html[data-appearance=light] .appearance-picker:focus-within{outline-color:#396a96}
+html[data-appearance=light] .wm-main-row>.lw-card{background:white}
