@@ -10,7 +10,7 @@
   const groups = [
     ['Views','list','.ir-tabs,.ir-open-mobile,.mx-tabs,.lg-tabs'],
     ['Filters','filter','.report-actions,.r-filterbar,.roster-controls,.mx-dayrail'],
-    ['Actions','more','.pagehead > .actions,.st-launch,.ss-setup,.r-dashboard-head > .actions']
+    ['Actions','more','.report-commands,.pagehead > .actions,.st-launch,.ss-setup,.r-dashboard-head > .actions']
   ];
   const entries = groups.map(([name,glyph,selector],index) => {
     const button = document.createElement('button');

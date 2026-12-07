@@ -26,6 +26,10 @@ maistroScreenSync=function(){
     button.setAttribute('aria-pressed',String(maistroScreen.active));button.textContent=maistroScreen.active?'Show menus':'Expand view';
   });
   document.querySelectorAll('[onclick="financeToggle(this)"]').forEach(button=>button.setAttribute('aria-expanded',String(!maistroScreen.active)));
+  document.querySelectorAll('.report-expand').forEach(button=>{
+    button.setAttribute('aria-pressed',String(maistroScreen.active));
+    button.textContent=maistroScreen.active?'Restore view':'Expand report';
+  });
   try{sessionStorage.setItem('workspace-expanded',String(maistroScreen.active));sessionStorage.setItem('finance-menu',maistroScreen.active?'closed':'open');}catch{}
 };
 reportWidth=maistroToggleScreen;

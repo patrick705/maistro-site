@@ -54,7 +54,7 @@ function mixReport(){
     mixCsv.push([]);
     return '<div class="bd-scroll" style="margin-bottom:20px" tabindex="0" aria-label="'+labels[0]+' sales mix"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   }
-  return head('Sales Mix','EUR',btn('Export CSV','mixExport()','primary','list'))+
+  return reportHeader('Sales Mix','EUR',btn('Export CSV','mixExport()','primary','list'))+
     bdToolbar(`<button type="button" aria-pressed="${mixPercent}" onclick="mixPercent=!mixPercent;render()">${mixPercent?'Hide %':'Show %'}</button>`)+
     table(['Department','Category'],rows.map((r,i)=>[mixDepartments[i].slice(0,2),r]),'Total item sales')+
     table(['Category'],grouped(1),'Total category sales')+table(['VAT rate'],grouped(2),'Totals')+

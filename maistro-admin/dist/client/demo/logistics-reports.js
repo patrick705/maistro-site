@@ -118,7 +118,7 @@ function lgReport(id){
       else body+=table('Runs by shift',['Date','Driver','Runs','Orders','Hours','Runs per hour','Distance'],listed.map(s=>{const hours=(s.end-s.start)/3600000;return [lgStamp(s.start).slice(0,10),s.driver,legs(s.orders),s.orders.length,hours.toFixed(2),(legs(s.orders)/hours).toFixed(2),sum(s.orders,'km').toFixed(1)+' km'];}));
     }
   }
-  return head(logisticsTitles[id],'London · GBP',btn('Export CSV','lgExport()','primary','list'))+bdToolbar(controls)+body;
+  return reportHeader(logisticsTitles[id],'London · GBP',btn('Export CSV','lgExport()','primary','list'))+bdToolbar(controls)+body;
 }
 function lgExport(){mxCsv(irReportId+'-'+bdFrom+'-'+bdTo+'.csv',lgCsv);}
 const lgPreviousDetail=irDetail;

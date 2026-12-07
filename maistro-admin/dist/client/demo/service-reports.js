@@ -131,7 +131,7 @@ function serviceReport(id){
   if(id==='periodic-reports'){
     controls+='<button type="button" onclick="serviceHistory(90)">Last 90 days</button><button type="button" onclick="serviceHistory(365)">Last 12 months</button>';
   }
-  return head(title,'EUR',btn('Export CSV','serviceExport()','primary','list'))+bdToolbar(controls)+body;
+  return reportHeader(title,'EUR',btn('Export CSV','serviceExport()','primary','list'))+bdToolbar(controls)+body;
 }
 function serviceHistory(days){bdFrom=bdDate(1-days);bdTo=bdDate(0);render();}
 function serviceExport(){mxCsv(irReportId+'-'+bdFrom+'-'+bdTo+'.csv',serviceCsv);}

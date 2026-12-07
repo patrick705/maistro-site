@@ -17,9 +17,7 @@ function bdToolbar(extra=''){
   const active=bdRanges().find(([,start,end])=>bdFrom===bdDate(start)&&bdTo===bdDate(end));
   const short=d=>new Intl.DateTimeFormat('en-IE',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d));
   const label=(active?active[0]+' · ':'')+short(bdFrom)+(bdFrom===bdTo?'':' – '+short(bdTo));
-  const wide=document.body.classList.contains('finance-nav-closed');
-  const expand=tabState.reports==='Report library'?`<button class="report-width-control" type="button" aria-pressed="${wide}" onclick="reportWidth(this)">${wide?'Show menus':'Expand view'}</button>`:'';
-  return `<div class="report-actions"><details class="report-date"><summary aria-label="Change date range">${label}</summary><div class="bd-tools"><div class="bd-presets" aria-label="Trading date presets">${presets}</div><form class="bd-filters" onsubmit="bdApply(this);return false"><label>From<input required type="date" name="start" value="${bdFrom}" max="${bdDate(0)}"></label><label>To<input required type="date" name="end" value="${bdTo}" max="${bdDate(0)}"></label><button>Apply</button></form></div></details><div class="report-options">${extra}</div>${expand}</div>`;
+  return `<div class="report-actions"><details class="report-date"><summary aria-label="Change date range">${label}</summary><div class="bd-tools"><div class="bd-presets" aria-label="Trading date presets">${presets}</div><form class="bd-filters" onsubmit="bdApply(this);return false"><label>From<input required type="date" name="start" value="${bdFrom}" max="${bdDate(0)}"></label><label>To<input required type="date" name="end" value="${bdTo}" max="${bdDate(0)}"></label><button>Apply</button></form></div></details><div class="report-options">${extra}</div></div>`;
 }
 function bdDay(offset){
   const old=wall.channel, channels={};
@@ -108,7 +106,7 @@ function bdReport(){
     body+='<tr class="'+(item.total?'bd-total':item.detail?'bd-detail':'')+'"><th scope="row">'+(item.name==='Discounts'?'<button onclick="bdToggle(this)" aria-expanded="false">▸ Discounts</button>':item.name)+'</th>'+values.map(v=>'<td>'+(v.n??'—')+'</td><td>'+bdMoney.format(v.value/100)+'</td>').join('')+'</tr>';
   });
   bdReport.csv=csv;
-  return head('Breakdown','EUR',btn('Export CSV','bdExport()','primary','list'))+
+  return reportHeader('Breakdown','EUR',btn('Export CSV','bdExport()','primary','list'))+
     bdToolbar()+
     '<div class="bd-scroll" tabindex="0" aria-label="Daily breakdown"><table><thead><tr><th rowspan="2">Measure</th>'+[...labels,'Total'].map(d=>'<th colspan="2">'+d+'</th>').join('')+'</tr><tr>'+[...labels,'Total'].map(()=>'<th>Count</th><th>Amount</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }

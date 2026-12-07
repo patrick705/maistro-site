@@ -39,5 +39,15 @@ function datedReportDetail(r){
   const rows=datedRows().reduce((days,row)=>{
     const d=days.get(row.date)||[0,0,0,0];d[0]+=row.orders;d[1]+=row.revenue;d[2]+=row.food;d[3]+=row.delivery;days.set(row.date,d);return days;
   },new Map());
-  return head(r.title,'EUR',btn('Export CSV','irExport()','primary','list')+(snapshot?'':btn('Add to dashboard',"rAddReport('"+r.id+"')",'','plus')))+bdToolbar(extra)+'<div class="ir-metrics">'+metrics+'</div><section class="ir-document" id="ir-report-table">'+(snapshot?'<h3>Current workspace snapshot</h3>':'')+content+'<h3>Trading activity for selected dates</h3>'+rTable(['Trading date','Orders','Sales','Recipe cost','Deliveries'],[...rows].map(([date,d])=>[date,d[0],money(d[1]),money(d[2]),d[3]]))+'</section>';
+  return reportHeader(r.title,'EUR',btn('Export CSV','irExport()','primary','list')+(snapshot?'':btn('Add to dashboard',"rAddReport('"+r.id+"')",'','plus')))+bdToolbar(extra)+'<div class="ir-metrics">'+metrics+'</div><section class="ir-document" id="ir-report-table">'+(snapshot?'<h3>Current workspace snapshot</h3>':'')+content+'<h3>Trading activity for selected dates</h3>'+rTable(['Trading date','Orders','Sales','Recipe cost','Deliveries'],[...rows].map(([date,d])=>[date,d[0],money(d[1]),money(d[2]),d[3]]))+'</section>';
+}
+
+
+function reportHeader(title, currency, actions){
+  const expanded=document.body.classList.contains('maistro-fullscreen');
+  return `<header class="report-heading" aria-label="${esc(title)}">
+    <strong class="report-name">${esc(title)}</strong><small>${esc(currency)}</small>
+    <div class="report-commands">${actions}</div>
+    <button type="button" class="btn report-expand" aria-pressed="${expanded}" onclick="maistroToggleScreen()">${expanded?'Restore view':'Expand report'}</button>
+  </header>`;
 }
