@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invoice scanner</title><script>
+if(parent!==window){
+  let started=false;
+  addEventListener('message',async event=>{
+    if(started||event.source!==parent||!event.data?.image?.startsWith('data:image/jpeg;base64,'))return;
+    started=true;let worker;
+    try{
+      await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+      worker=await Tesseract.createWorker('eng',1,{cacheMethod:'none'});
+      const result=await worker.recognize(event.data.image);parent.postMessage({text:result.data.text},event.origin);
+    }catch{parent.postMessage({error:true},event.origin)}finally{if(worker)await worker.terminate()}
+  });
+  parent.postMessage({ready:true},'*');
+}
+</script></html>

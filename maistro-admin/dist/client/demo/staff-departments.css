@@ -5,3 +5,7 @@
 .dc-roster-face img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dc-roster-person b,.dc-roster-person small {display:block;white-space:normal}
 .dc-roster-person small {margin-top:.15rem}
+.crew-name {display:inline-flex;align-items:center;gap:.45em;vertical-align:middle}
+.crew-face {display:inline-grid;place-items:center;position:relative;width:1.75rem;height:1.75rem;flex:none;border-radius:50%;overflow:hidden;background:#314f58;color:white;font:600 .85rem system-ui}
+.crew-face img {position:absolute;width:100%;height:100%;object-fit:cover}
+.row>.avatar[hidden]{display:none}
