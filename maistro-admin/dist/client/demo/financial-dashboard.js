@@ -13,7 +13,7 @@ let intelDashboardView='business';
 function intelDashboardTabs(){
   const tabs=[['business','Business performance']];
   if(typeof wall.analyticsRecords==='function')tabs.push(['home',wall.venue==='all'?'Group Home':'Venue Home']);
-  tabs.push(['custom','My dashboards']);
+  tabs.push(['custom','Custom dashboards']);
   return '<nav class="ir-tabs" aria-label="Intel dashboards">'+tabs.map(([id,label])=>
     `<button aria-pressed="${intelDashboardView===id}" class="${intelDashboardView===id?'active':''}" onclick="intelDashboardView='${id}';render()">${label}</button>`
   ).join('')+'</nav>';
@@ -81,7 +81,7 @@ reportsPage=function(){
   if(tabState.reports!=='Dashboards')return financePreviousPage();
   if(intelDashboardView==='home'&&typeof wall.analyticsRecords==='function')
     return '<section class="ir-page">'+intelDashboardTabs()+analyticsDashboard(wall.venue==='all'?'Group Home':'Venue Home')+'</section>';
-  if(intelDashboardView==='custom')return intelDashboardTabs()+financePreviousPage();
+  if(intelDashboardView==='custom')return '<section class="ir-page">'+intelDashboardTabs()+rFilters()+rDashboard().replace(/<div class="card ai-panel pad">[\s\S]*?<\/small><\/div>/,'')+'</section>';
   return financeDashboard();
 };
 if(new URLSearchParams(location.search).get('dashboard')==='financial'){
