@@ -26,14 +26,14 @@ const lgCurrency=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}
 const lgMoney=cents=>lgCurrency.format(cents/100);
 const lgTime=s=>{const n=Math.round(Math.abs(s));return (s<0?'−':'')+Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s';};
 const lgStamp=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
-function lgRecords(){
+function lgRecords(filters=lgState){
   const orders=[],shifts=[];
   for(let day=Date.parse(bdFrom);day<=Date.parse(bdTo);day+=86400000){
     const seed=day/86400000, weekday=new Date(day).getUTCDay();
-    if(lgState.weekday!=='All days'&&lgState.weekday!==lgDays[weekday])continue;
+    if(filters.weekday!=='All days'&&filters.weekday!==lgDays[weekday])continue;
     for(let d=0;d<lgDrivers.length;d++){
       const driver=lgDrivers[d];
-      if(lgState.driver!=='All drivers'&&lgState.driver!==driver)continue;
+      if(filters.driver!=='All drivers'&&filters.driver!==driver)continue;
       const start=day+(8+d*1.1)*3600000,shiftOrders=[];
       const n=8+(seed+d*3)%10;
       let departure=start;
@@ -46,18 +46,18 @@ function lgRecords(){
         if(o.done>Date.now())break;
         if(londonStores.some(store=>store.id===wall.venue)&&londonStores[area].id!==wall.venue)continue;
         shiftOrders.push(o);
-        if(lgState.service==='All services'||service===lgState.service)orders.push(o);
+        if(filters.service==='All services'||service===filters.service)orders.push(o);
       }
       if(shiftOrders.length)shifts.push({driver,start,end:shiftOrders.at(-1).done,weekday,orders:shiftOrders});
     }
   }
   for(const o of (typeof entryBook==='undefined'?[]:entryBook.deliveries||[])){
     const weekday=new Date(o.date+'T12:00:00Z').getUTCDay();
-    if(o.date<bdFrom||o.date>bdTo||(wall.venue!=='all'&&londonStores.some(s=>s.id===wall.venue)&&londonStores[o.area].id!==wall.venue)||(lgState.weekday!=='All days'&&lgDays[weekday]!==lgState.weekday)||(lgState.driver!=='All drivers'&&o.driver!==lgState.driver))continue;
+    if(o.date<bdFrom||o.date>bdTo||(wall.venue!=='all'&&londonStores.some(s=>s.id===wall.venue)&&londonStores[o.area].id!==wall.venue)||(filters.weekday!=='All days'&&lgDays[weekday]!==filters.weekday)||(filters.driver!=='All drivers'&&o.driver!==filters.driver))continue;
     const shift=shifts.find(s=>s.driver===o.driver&&lgStamp(s.start).slice(0,10)===o.date);
     if(shift){shift.orders.push(o);shift.start=Math.min(shift.start,o.at);shift.end=Math.max(shift.end,o.done);}
     else shifts.push({driver:o.driver,start:o.at,end:o.done,weekday,orders:[o]});
-    if(lgState.service==='All services'||lgState.service===o.service)orders.unshift(o);
+    if(filters.service==='All services'||filters.service===o.service)orders.unshift(o);
   }
   return {orders,shifts};
 }

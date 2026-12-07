@@ -21,3 +21,22 @@ body:has(.ir-open-workspace) #main,.ir-page:has(.ir-open-workspace),.ir-open-dat
 .report-date .bd-tools{position:absolute;z-index:12;top:100%;left:0;width:min(34rem,80vw);box-sizing:border-box;box-shadow:0 6px 24px #12374729}
 .report-width-control{margin-left:auto;background:#0d6269;color:white;border:1px solid #07575e;white-space:nowrap}.report-width-control:before{content:'↔';margin-right:7px}.report-options:empty{display:none}.report-options{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 @media(max-width:600px){.report-date .bd-tools{position:static;width:100%;box-shadow:none}.report-date[open]{flex-basis:100%}.report-actions{gap:5px}.report-width-control,.report-date summary{padding:8px}}
+
+.intel-overview .finance-head{justify-content:space-between}
+.intel-overview .finance-panels>section{min-width:0;padding:clamp(14px,1.5vw,24px)}
+.intel-overview .finance-panels header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.intel-overview .finance-panels h2{margin:0}
+.intel-hero-value{font-size:clamp(23px,2.1vw,34px);font-variant-numeric:tabular-nums}
+.intel-trend{width:100%;height:130px;display:block;margin:6px 0}
+.intel-axis,.intel-bar{font-variant-numeric:tabular-nums}
+.intel-axis{display:flex;justify-content:space-between;font-size:12px}
+.intel-bar{display:grid;grid-template-columns:1fr auto 52px;align-items:baseline;gap:5px 8px;padding:8px 0}
+.intel-bar small{text-align:right}
+.intel-bar>div{grid-column:1/-1;background:color-mix(in srgb,currentColor 10%,transparent);border-radius:8px;overflow:hidden}
+.intel-bar i{display:block;height:8px;border-radius:8px}
+.intel-service{display:flex;align-items:center;gap:16px;margin:6px 0 12px}
+.intel-service small{display:block;margin-top:3px}
+.intel-ring{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:conic-gradient(#18a99a var(--share),#d28e4b 0)}
+.intel-ring b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--paper,white);color:var(--text,#193e49)}
+.intel-summary{margin:12px 0;padding:12px;border:1px solid var(--stroke,#ced8e2);border-radius:10px}.intel-summary summary{cursor:pointer;font-weight:650}
+.intel-operations{margin:18px 0 0}.intel-operations header{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}.intel-operations h2{margin:0;font-size:18px}.intel-operations .finance-kpis span{font-size:13px}.intel-overview .finance-head .report-date[open]{width:auto}

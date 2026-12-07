@@ -10,6 +10,22 @@ try{
 }catch{}
 const financePreviousPage=reportsPage;
 let financeCustom=false;
+function intelTrend(days, money){
+  if(!days.length)return '<p>No trading days in this period.</p>';
+  const values=days.map(day=>day.values.get('Total Takings Net VAT').value);
+  const ceiling=Math.max(1,...values);
+  const points=values.map((v,i)=>[days.length===1?150:8+i*284/(days.length-1),88-78*v/ceiling]);
+  const path=points.map(p=>p.join(',')).join(' ');
+  const peak=values.indexOf(Math.max(...values));
+  const label=i=>new Date(days[i].date+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return `<strong class="intel-hero-value">${money(values[peak])}</strong> <small>Peak day · ${label(peak)}</small>
+    <svg viewBox="0 0 300 96" class="intel-trend" role="img" aria-label="Daily net takings from ${label(0)} to ${label(days.length-1)}">
+    <path d="M8 88H292 M8 50H292 M8 12H292" fill="none" stroke="currentColor" opacity=".14"/>
+    <polygon points="${points[0][0]},88 ${path} ${points.at(-1)[0]},88" fill="#429fe2" opacity=".18"/>
+    <polyline points="${path}" fill="none" stroke="#429fe2" stroke-width="2.5"/>
+    ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#429fe2"><title>${days[i].date} · ${money(values[i])}</title></circle>`).join('')}</svg>
+    <div class="intel-axis"><span>${label(0)}</span><span>${label(days.length-1)}</span></div>`;
+}
 function financeDashboard(){
   const days=[];
   for(let offset=Math.round((Date.parse(bdFrom)-Date.parse(bdDate(0)))/86400000);bdDate(offset)<=bdTo;offset++){
@@ -17,18 +33,45 @@ function financeDashboard(){
     if(ledger)days.push({date:bdDate(offset),values:new Map(ledger.map(row=>[row.name,row]))});
   }
   const total=(key,field='value')=>days.reduce((sum,d)=>sum+d.values.get(key)[field],0);
-  const net=total('Total Takings Net VAT'), labour=total('Actual labour cost'),profit=total('Gross profit');
-  const percent=v=>net?(100*v/net).toFixed(1)+'%':'—';
+  const net=total('Total Takings Net VAT'),profit=total('Gross profit'),orders=total('Completed orders','n');
+  const percent=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
   const money=n=>bdMoney.format(n/100);
-  const kpis=[['Net takings',money(net),'breakdown'],['Gross profit',money(profit),'breakdown'],['Gross margin',percent(profit),'breakdown'],['Labour / net sales',percent(labour),'sales-vs-labour']];
+  const deliveries=typeof lgRecords==='function'?lgRecords({driver:'All drivers',service:'All services',weekday:'All days'}).orders:[];
+  const onTime=deliveries.filter(o=>o.completed<=o.eta).length;
+  const mix=['Collection','Delivery','Takeaway'].map(k=>[k,total(k,'n')]);
+  const costs=[['Food cost',total('Actual food cost')],['Labour',total('Actual labour cost')],['Gross profit',profit]];
+  const palette=['#3c9de1','#a07be0','#18a99a','#e59443'];
+  function link(label,id){return `<button class="textbtn" onclick="rOpenReport('${id}')">${label}</button>`;}
+  function bars(rows,base,format){
+    return rows.map(([label,value],i)=>`<div class="intel-bar"><span>${label}</span><b>${format(value)}</b><small>${percent(value,base)}</small><div><i style="width:${base?Math.max(0,Math.min(100,100*value/base)):0}%;background:${palette[i]}"></i></div></div>`).join('');
+  }
+  const recipes=oxReportRows('menu-costs').slice(1);
+  const roster=oxReportRows('roster-cost').slice(1);
+  const campaigns=oxReportRows('campaign-results').slice(1);
+  const snapshot=[
+    ['Menu',recipes.length+' products','Recipe costing','menu-costs'],
+    ['Stock',sxRiskItems().length+' items','At risk in the stock plan','replenishment'],
+    ['Workforce',roster.reduce((n,r)=>n+Number(r[2]),0).toFixed(1)+' h','Planned paid hours','roster-cost'],
+    ['Growth',bdMoney.format(campaigns.reduce((n,r)=>n+Number(r[4]),0)),'Campaign-attributed sales','campaign-results']
+  ];
+  const kpis=[['Net takings',money(net),'breakdown'],['Completed orders',orders.toLocaleString(),'breakdown'],['Gross margin',percent(profit,net),'breakdown'],['Average net order',orders?money(net/orders):'—','periodic-reports']];
   const measures=['Food & Drinks Total','Discounts','Total Takings','VAT','Total Takings Net VAT','Actual food cost','Actual labour cost','Gross profit'];
-  const nav='<div class="ir-tabs"><button type="button" aria-expanded="'+!document.body.classList.contains('finance-nav-closed')+'" onclick="financeToggle(this)">Side menu</button><button onclick="tabState.reports=\'Report library\';navigate(\'reports\')">Reports</button><button onclick="financeCustom=true;render()">My dashboards</button></div>';
-  const trend=days.map(d=>d.values.get('Total Takings Net VAT').value),peak=Math.max(1,...trend);
-  return '<section class="ir-page finance-page">'+nav+'<header class="finance-head"><h1>Financial dashboard</h1><small>EUR</small><details><summary>'+bdFrom+' – '+bdTo+'</summary>'+bdToolbar()+'</details></header><div class="finance-kpis">'+kpis.map(([name,value,report])=>'<button onclick="rOpenReport(\''+report+'\')"><small>'+name+'</small><strong>'+value+'</strong></button>').join('')+'</div><div class="finance-panels"><section><h2>Daily net takings</h2><div class="finance-bars">'+days.map((d,i)=>'<div><span>'+d.date.slice(5)+'</span><i style="width:'+100*trend[i]/peak+'%"></i><b>'+money(trend[i])+'</b></div>').join('')+'</div></section><section><h2>Trading summary</h2>'+measures.map(k=>'<div class="finance-line"><span>'+k+'</span><b>'+money(total(k))+'</b></div>').join('')+'</section></div></section>';
+  return `<section class="ir-page finance-page intel-overview"><div class="ir-tabs"><button class="active" aria-current="page">Dashboards</button><button onclick="tabState.reports='Report library';navigate('reports')">Reports</button><button onclick="financeCustom=true;render()">My dashboards</button></div>
+    <header class="finance-head"><h1>Business performance</h1>${bdToolbar()}</header>
+    <div class="finance-kpis">${kpis.map(([name,value,id],i)=>`<button style="border-top:3px solid ${palette[i]}" onclick="rOpenReport('${id}')"><small>${name}</small><strong>${value}</strong></button>`).join('')}</div>
+    <div class="finance-panels">
+    <section><header><h2>Daily net takings</h2>${link('Breakdown','breakdown')}</header>${intelTrend(days,money)}</section>
+    <section><header><h2>Orders by fulfilment</h2>${link('Channel report','channel')}</header>${bars(mix,orders,v=>v.toLocaleString())}</section>
+    <section><header><h2>Where net takings go</h2>${link('Sales vs labour','sales-vs-labour')}</header>${bars(costs,net,money)}</section>
+    <section><header><h2>Kitchen &amp; delivery</h2>${link('Order performance','order-performance')}</header>
+    <div class="intel-service"><div class="intel-ring" style="--share:${deliveries.length?100*onTime/deliveries.length:0}%"><b>${percent(onTime,deliveries.length)}</b></div><div><strong>Within ETA</strong><small>${onTime.toLocaleString()} of ${deliveries.length.toLocaleString()} tracked orders</small></div></div>
+    ${[['Cooking time','cook'],['Venue wait','wait'],['Order completion','completed']].map(([label,key])=>`<div class="finance-line"><span>${label} · avg</span><b>${deliveries.length?lgTime(deliveries.reduce((n,o)=>n+o[key],0)/deliveries.length):'—'}</b></div>`).join('')}</section>
+    </div><section class="intel-operations"><header><h2>Operational snapshot</h2><small>Latest catalogue, plans and campaign results · independent of trading dates</small></header>
+    <div class="finance-kpis">${snapshot.map(([name,value,caption,id],i)=>`<button onclick="rOpenReport('${id}')" style="border-top:3px solid ${palette[i]}"><small>${name}</small><strong>${value}</strong><span>${caption}</span></button>`).join('')}</div></section><details class="intel-summary"><summary>Trading summary · EUR</summary>${measures.map(k=>`<div class="finance-line"><span>${k}</span><b>${money(total(k))}</b></div>`).join('')}</details></section>`;
 }
 reportsPage=function(){
   if(tabState.reports!=='Dashboards')return financePreviousPage();
-  if(financeCustom)return '<button onclick="financeCustom=false;render()">Financial dashboard</button>'+financePreviousPage();
+  if(financeCustom)return '<button onclick="financeCustom=false;render()">Business performance</button>'+financePreviousPage();
   return financeDashboard();
 };
 if(new URLSearchParams(location.search).get('dashboard')==='financial'){
