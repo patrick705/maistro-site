@@ -11,6 +11,16 @@ staffPage=function(){
   const content=document.createElement('template');content.innerHTML=dcSchedule();
   const summary=content.content.querySelector('.mx-kpis');if(summary)content.content.append(summary);
   const grid=content.content.querySelector('table');
+  for(const button of grid.querySelectorAll('button.shift[data-staff]')){
+    const i=Number(button.dataset.staff),d=Number(button.dataset.day);
+    if(sh.week>=0&&!shLeave(i,sh.week+d))button.setAttribute('onclick','rosterQuickEdit(this)');
+    if(!button.classList.contains('off')&&!button.classList.contains('holiday')){
+      button.setAttribute('onpointerenter','rosterCostPreview(this)');
+      button.setAttribute('onfocus','rosterCostPreview(this)');
+      button.setAttribute('onpointerleave','rosterHideCost()');
+      button.setAttribute('onblur','rosterHideCost()');
+    }
+  }
   if(showDay){
     for(const row of grid.rows){
       if(row.cells.length===1){row.cells[0].colSpan=2;continue;}

@@ -47,3 +47,6 @@
 
 .roster-week-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .roster-week-tools .roster-expand{white-space:nowrap;margin-left:auto}
+#roster-cost-tip{pointer-events:none;position:fixed;z-index:1400;background:var(--paper,#fff);color:var(--text,#193e49);border:1px solid var(--stroke,#aec1c2);border-radius:8px;box-shadow:0 4px 14px #0003;padding:6px;max-width:calc(100vw - 8px)}
+.roster-cost-table{border-collapse:collapse;font:14px/1.35 system-ui}.roster-cost-table :is(td,th){text-align:left;padding:4px 6px}
+.roster-quick-form{display:grid;gap:4px;margin-top:4px}.roster-quick-form label{font-size:12px}.roster-quick-form input{box-sizing:border-box;width:100%;min-width:0;padding:4px;font:inherit}.roster-quick-cost{font-size:12px}
