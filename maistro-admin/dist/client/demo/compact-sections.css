@@ -40,3 +40,16 @@ body.compact-workspace #topbar{height:56px;padding-inline:26px}
  .compact-sections .sh-weeknav{gap:8px}
  .compact-sections .pf-progress{width:76px;height:76px}
 }
+
+/* Keep the Menu tabs and common actions anchored while the tab content changes. */
+html:has(#main.menu-workspace){scrollbar-gutter:stable}
+.menu-workspace .mx-tabs{flex-wrap:nowrap;align-items:center}
+.menu-workspace .mx-tabs button{white-space:nowrap;font-weight:650;line-height:1.25}
+.menu-workspace .kb-catalogue>.kb-channel{
+ flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;
+ margin:0 0 8px;width:auto;
+}
+.menu-workspace .kb-catalogue{margin-top:0}
+#main.menu-workspace{box-sizing:border-box;width:100%;max-width:1800px;margin-inline:auto;padding-inline:clamp(16px,2vw,28px)}
+#main.menu-workspace .pagehead{gap:10px}
+#main.menu-workspace .pagehead h1{font-size:clamp(23px,2vw,26px);line-height:1.2}
