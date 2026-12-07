@@ -1,6 +1,6 @@
 # Maistro Admin
 
-Source snapshot of [Maistro Admin](https://yesmaistro.com/admin/) from Sites version 255, commit `821e349da94e7b3b7c07b43b536d272cb16ccb35`.
+Source snapshot of [Maistro Admin](https://yesmaistro.com/admin/) from Sites version 256, commit `754eb309c6b56704eb95aa40ba354f60f7e7a0b7`.
 
 The browser entry point is `dist/client/admin/index.html`. It loads the Business OS application from `dist/client/demo/`. The presenter console lives in `dist/client/admin/presenter/`. Serve `dist/client` as the web root to preserve the application's absolute paths.
 

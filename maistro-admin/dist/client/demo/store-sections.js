@@ -26,18 +26,20 @@ navNames['store-end-of-day-end-of-day']='End of Day';
 function storeNavigation(){
   const store=storeCurrent();
   if(!store)return '';
+  const teamLinks=[['Overview','Overview'],['Departments','Departments & areas'],['Occupations','Occupations'],['Permissions Presets','Permissions Presets'],['Public Holidays','Public Holidays'],['Absences','Holidays'],['Demand forecast','Demand forecast'],['Timesheets','Timesheets']];
+  const teamLink=(label,tab)=>`<button class="navitem ${route==='staff'&&mx.staff===tab?'active':''}" onclick="mxGo('staff','${tab}')">${label}</button>`;
   const link=(group,name)=>{
     const id='store-'+hqSlug(group)+'-'+hqSlug(name);
     return '<button class="navitem '+(route===id?'active':'')+'" onclick="navigate(\''+id+'\')">'+esc(name)+'</button>';
   };
   return '<p class="navlabel mx-nav-label">'+esc(store.name)+' · Store</p>'+Object.entries(storeSections).filter(([group])=>group!=='Analytics'&&group!=='Customers').map(([group,names])=>group==='Stock'?
     stockNavigation(names.map(name=>link(group,name)).join(''),storeRoutes.get(route)?.group==='Stock'):names.length?
-    '<details class="nav-section" '+((storeRoutes.get(route)?.group||storeMenuGroup)===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>link(group,name)).join('')+'</div></details>':link(group,group)).join('');
+    '<details class="nav-section" '+((route==='staff'?'Workforce':storeRoutes.get(route)?.group||storeMenuGroup)===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>group==='Workforce'&&storeLinks.Workforce[name]?teamLink(name,storeLinks.Workforce[name][1]):link(group,name)).join('')+(group==='Workforce'?teamLinks.map(pair=>teamLink(...pair)).join(''):'')+'</div></details>':link(group,group)).join('');
 }
 const storeLinks={
   Menu:{Home:['menu','Dashboard'],Categories:['menu','Categories'],Products:['menu','Products'],Customisations:['menu','Customisations'],'Price Schedules':['menu','Price book'],'Menu Analysis':['menu','Dashboard']},
   Stock:{Shipments:['stock','Inbound stock'],Counts:['stocktake'],'Supplier Orders':['stock','Purchasing'],Manufacturing:['stock','Prep recipes'],'Demand Forecast':['stock','Forecast'],Products:['stock','Inventory']},
-  Workforce:{Users:['staff','Team & permissions'],Roster:['staff','Schedule'],Attendance:['staff','Timesheets'],Coverage:['staff','Demand forecast']}
+  Workforce:{Users:['staff','Team & permissions'],Roster:['staff','Schedule']}
 };
 function storeOpen(id){
   const {group,name}=storeRoutes.get(id);
@@ -59,6 +61,8 @@ function storeSectionPage(){
     const reportId=hqAnalyticsReports[name] || Object.keys(serviceTypes).find(id=>serviceTypes[id][0]===name);
     if(reportId){irReportId=reportId;return irDetail();}
   }
+  if(group==='Workforce'&&name==='Coverage')return storeWorkforce.coverage();
+  if(group==='Workforce'&&['Attendance','Scheduled vs Worked Report','Duration Report'].includes(name))return storeWorkforce.matrix(name);
   const header=head(name,store.name+' · Store preview');
   const table=(cols,rows,empty='No records for this store')=>typeof editableStoreLists!=='undefined'&&editableStoreLists.has(name)?entryTable(header,cols,rows,empty):header+'<section class="card">'+rTable(cols,rows.length?rows:[[empty,...cols.slice(1).map(()=> '—')]])+'</section>';
   const list=wall.latest.filter(o=>o.venue===store.id);
