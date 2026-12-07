@@ -34,11 +34,25 @@ function hqNavigation(){
     const id='hq-'+hqSlug(group)+'-'+hqSlug(name);
     return '<button class="navitem '+(route===id?'active':'')+'" onclick="navigate(\''+id+'\')">'+esc(name)+'</button>';
   };
-  return '<p class="navlabel mx-nav-label">HEAD OFFICE</p>'+Object.entries(hqSections).filter(([group])=>!growthHqGroups.includes(group)&&group!=='Website'&&group!=='Menu Sync').map(([group,names])=>group==='Stock'?
+  return '<p class="navlabel mx-nav-label">HEAD OFFICE</p>'+Object.entries(hqSections).filter(([group])=>group!=='Analytics'&&!growthHqGroups.includes(group)&&group!=='Website'&&group!=='Menu Sync').map(([group,names])=>group==='Stock'?
     stockNavigation(names.map(name=>link(group,name)).join(''),hqRoutes.get(route)?.group==='Stock'):names.length?
     '<details class="nav-section" '+(hqRoutes.get(route)?.group===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>link(group,name)).join('')+'</div></details>':link(group,group)).join('');
 }
 const hqAnalyticsReports={'Sales Mix':'sales-mix',Breakdown:'breakdown','Tax / VAT':'tax-vat','Product Sales':'product-sales','Food Cost':'stock','Platform Comparison':'channel'};
+const intelGroupReports=[
+  ['flash','Flash',flashReport],['venue-comparison','Venue Comparison',venueAnalytics],
+  ['food-cost','Food Cost',venueAnalytics],['platform-comparison','Platform Comparison',venueAnalytics],
+  ['group-performance','Group Performance',venueAnalytics],['online-registrations','Online registrations',usersDashboard]
+];
+irGroups.push(['Group reporting','chart','Trading and customer comparisons across the group']);
+for(const [id,title] of intelGroupReports){
+  reportCatalog.push({id,title,domain:'Group reporting',desc:title,sources:[],metrics:[]});
+}
+const intelExistingDetail=irDetail;
+irDetail=function(){
+  const report=intelGroupReports.find(([id])=>id===irReportId);
+  return report&&isHeadOffice()?report[2](report[1]):intelExistingDetail();
+};
 function hqSectionPage(){
   const {group,name}=hqRoutes.get(route);
   const title=head(name,group+' · London');

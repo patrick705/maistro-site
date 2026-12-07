@@ -73,5 +73,5 @@ function flashReport(){
   const charts=flashMix('Platforms',platforms)+flashMix('Services',services)+flashMix('Sources',sources)+flashMix('Payments',payments);
   const maxFee=Math.max(1,...Object.values(fees).map(f=>f[1]));
   const bars=flashFees.map(k=>{const [n,v]=fees[k]||[0,0];flashCsv.push(['Adjustments',k,n,flashMoney(v)]);return '<div class="fl-fee"><span>'+k+'</span><small>'+n.toLocaleString()+'×</small><b>'+flashMoney(v)+'</b><progress max="'+maxFee+'" value="'+v+'"></progress></div>';}).join('');
-  return '<div class="flash-report">'+head('Flash','')+bdToolbar(controls)+'<div class="fl-kpis">'+cards+'</div>'+flashTrend(days)+'<div class="fl-charts">'+charts+'</div><section class="card fl-adjustments"><h3>Adjustments</h3>'+bars+'</section></div>';
+  return '<div class="flash-report">'+(route==='reports'?reportHeader('Flash','EUR',''):head('Flash',''))+bdToolbar(controls)+'<div class="fl-kpis">'+cards+'</div>'+flashTrend(days)+'<div class="fl-charts">'+charts+'</div><section class="card fl-adjustments"><h3>Adjustments</h3>'+bars+'</section></div>';
 }

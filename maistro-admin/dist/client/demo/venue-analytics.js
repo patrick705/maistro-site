@@ -28,7 +28,7 @@ function vrStateFor(name){
   if(!vrState.has(name))vrState.set(name,{venue:'All',platform:'All',service:'All',tab:name==='Food Cost'?'Orders':'Totals',min:0,page:0,sort:'venue',desc:false});
   return vrState.get(name);
 }
-function vrSet(key,value){const s=vrStateFor(hqRoutes.get(route).name);s[key]=value;if(key!=='page')s.page=0;render();}
+function vrSet(key,value){const s=vrStateFor(hqRoutes.get(route)?.name||reportCatalog.find(r=>r.id===irReportId).title);s[key]=value;if(key!=='page')s.page=0;render();}
 function vrSort(key){const s=vrStateFor('Venue Comparison');s.desc=key===s.sort?!s.desc:key!=='venue';s.sort=key;render();}
 function vrSelect(key,label,options,s){
   return '<label>'+label+' <select aria-label="'+label+'" onchange="vrSet(\''+key+'\',this.value)">'+['All',...options].map(v=>'<option value="'+esc(v)+'" '+(s[key]===v?'selected':'')+'>'+esc(key==='venue'&&v!=='All'?vrVenue(v):v)+'</option>').join('')+'</select></label>';
@@ -157,5 +157,5 @@ function venueAnalytics(name){
     const groups=vrBuckets(rows,'platform');
     content='<div class="vr-grid">'+vrDonut('Number of orders by platform',rows,'platform','orders')+vrChart('Average amounts by platform',groups,['food','gross','net'].map(k=>({name:'Average '+vrLabels[vrFields.indexOf(k)],values:groups.map(p=>{const rs=rows.filter(r=>r.platform===p);return vrSum(rs,k)/(vrSum(rs,'orders')||1);})})),'bar')+'</div>'+vrPlatformTable(rows,false);
   }
-  return '<div class="vr-report">'+head(name,'')+nav+bdToolbar(filters)+'<div class="vr-body">'+content+'</div><small>Demo ledger · VAT, payments, discounts and fees are allocated across sales. Direct online combines web and app orders.</small></div>';
+  return '<div class="vr-report">'+(route==='reports'?reportHeader(name,'EUR',''):head(name,''))+nav+bdToolbar(filters)+'<div class="vr-body">'+content+'</div><small>Demo ledger · VAT, payments, discounts and fees are allocated across sales. Direct online combines web and app orders.</small></div>';
 }

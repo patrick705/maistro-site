@@ -51,14 +51,14 @@ function analyticsDashboard(name){
   const ranked=[...channels].sort((a,b)=>b[1]-a[1]);
   const legend=ranked.map(([label,value],i)=>'<div class="ah-line"><span><i style="background:'+analyticsColors[i%7]+'"></i>'+esc(label)+'</span><b>'+money(value)+'</b><small>'+pct(value)+'</small></div>').join('');
   const ribbon=ranked.map(([,value],i)=>'<i style="flex:'+value+';background:'+analyticsColors[i%7]+'"></i>').join('');
-  const kpis=[['Sales',money(totals.sales)],['Orders',totals.orders.toLocaleString('en-IE')],['Average order',money(totals.orders?totals.sales/totals.orders:0)],['Gross margin',pct(totals.sales-totals.stock)]];
+  const kpis=[['Sales',money(totals.sales)],['Orders',totals.orders.toLocaleString('en-IE')],['Average order',money(totals.orders?totals.sales/totals.orders:0)],['Margin after food cost',pct(totals.sales-totals.stock)]];
   const cards=kpis.map(([label,value],i)=>'<div class="card" style="--accent:'+analyticsColors[i]+'"><small>'+label+'</small><strong>'+value+'</strong></div>').join('');
   const costs=[['Food cost',totals.stock],['Labour',totals.staff],['Channel fees',totals.fees],['Contribution',totals.sales-totals.stock-totals.staff-totals.fees]];
   const breakdown=items=>items.map(([label,value],i)=>'<div class="ah-rank"><div>'+label+'<b>'+money(value)+'</b></div><i style="width:'+Math.min(100,100*value/(totals.sales||1))+'%;background:'+analyticsColors[i%7]+'"></i></div>').join('');
   let detail=card('Sales contribution',breakdown(costs));
   if(group){
     const ranking=[...wall.venues].sort((a,b)=>(venues.get(b.id)?.sales||0)-(venues.get(a.id)?.sales||0));
-    detail+=card('Venue performance',rTable(['Venue','Sales','Gross margin'],ranking.map(v=>{
+    detail+=card('Venue performance',rTable(['Venue','Sales','Margin after food cost'],ranking.map(v=>{
       const row=venues.get(v.id);return [btn(v.name,"analyticsSelectVenue('"+v.id+"')"),money(row?.sales||0),row?.sales?(100*(1-row.stock/row.sales)).toFixed(1)+'%':'—'];
     })));
   }

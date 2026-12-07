@@ -9,7 +9,15 @@ try{
   document.body.classList.toggle('finance-nav-closed',saved?saved==='closed':matchMedia('(max-width:760px)').matches);
 }catch{}
 const financePreviousPage=reportsPage;
-let financeCustom=false;
+let intelDashboardView='business';
+function intelDashboardTabs(){
+  const tabs=[['business','Business performance']];
+  if(typeof wall.analyticsRecords==='function')tabs.push(['home',wall.venue==='all'?'Group Home':'Venue Home']);
+  tabs.push(['custom','My dashboards']);
+  return '<nav class="ir-tabs" aria-label="Intel dashboards">'+tabs.map(([id,label])=>
+    `<button aria-pressed="${intelDashboardView===id}" class="${intelDashboardView===id?'active':''}" onclick="intelDashboardView='${id}';render()">${label}</button>`
+  ).join('')+'</nav>';
+}
 function intelTrend(days, money){
   if(!days.length)return '<p>No trading days in this period.</p>';
   const values=days.map(day=>day.values.get('Total Takings Net VAT').value);
@@ -54,9 +62,9 @@ function financeDashboard(){
     ['Workforce',roster.reduce((n,r)=>n+Number(r[2]),0).toFixed(1)+' h','Planned paid hours','roster-cost'],
     ['Growth',bdMoney.format(campaigns.reduce((n,r)=>n+Number(r[4]),0)),'Campaign-attributed sales','campaign-results']
   ];
-  const kpis=[['Net takings',money(net),'breakdown'],['Completed orders',orders.toLocaleString(),'breakdown'],['Gross margin',percent(profit,net),'breakdown'],['Average net order',orders?money(net/orders):'—','periodic-reports']];
+  const kpis=[['Net takings',money(net),'breakdown'],['Completed orders',orders.toLocaleString(),'breakdown'],['Margin after food & labour',percent(profit,net),'breakdown'],['Average net order',orders?money(net/orders):'—','periodic-reports']];
   const measures=['Food & Drinks Total','Discounts','Total Takings','VAT','Total Takings Net VAT','Actual food cost','Actual labour cost','Gross profit'];
-  return `<section class="ir-page finance-page intel-overview"><div class="ir-tabs"><button class="active" aria-current="page">Dashboards</button><button onclick="tabState.reports='Report library';navigate('reports')">Reports</button><button onclick="financeCustom=true;render()">My dashboards</button></div>
+  return `<section class="ir-page finance-page intel-overview">${intelDashboardTabs()}
     <header class="finance-head"><h1>Business performance</h1>${bdToolbar()}</header>
     <div class="finance-kpis">${kpis.map(([name,value,id],i)=>`<button style="border-top:3px solid ${palette[i]}" onclick="rOpenReport('${id}')"><small>${name}</small><strong>${value}</strong></button>`).join('')}</div>
     <div class="finance-panels">
@@ -71,7 +79,9 @@ function financeDashboard(){
 }
 reportsPage=function(){
   if(tabState.reports!=='Dashboards')return financePreviousPage();
-  if(financeCustom)return '<button onclick="financeCustom=false;render()">Business performance</button>'+financePreviousPage();
+  if(intelDashboardView==='home'&&typeof wall.analyticsRecords==='function')
+    return '<section class="ir-page">'+intelDashboardTabs()+analyticsDashboard(wall.venue==='all'?'Group Home':'Venue Home')+'</section>';
+  if(intelDashboardView==='custom')return intelDashboardTabs()+financePreviousPage();
   return financeDashboard();
 };
 if(new URLSearchParams(location.search).get('dashboard')==='financial'){

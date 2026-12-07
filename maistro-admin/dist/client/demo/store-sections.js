@@ -30,7 +30,7 @@ function storeNavigation(){
     const id='store-'+hqSlug(group)+'-'+hqSlug(name);
     return '<button class="navitem '+(route===id?'active':'')+'" onclick="navigate(\''+id+'\')">'+esc(name)+'</button>';
   };
-  return '<p class="navlabel mx-nav-label">'+esc(store.name)+' · Store</p>'+Object.entries(storeSections).filter(([group])=>group!=='Customers').map(([group,names])=>group==='Stock'?
+  return '<p class="navlabel mx-nav-label">'+esc(store.name)+' · Store</p>'+Object.entries(storeSections).filter(([group])=>group!=='Analytics'&&group!=='Customers').map(([group,names])=>group==='Stock'?
     stockNavigation(names.map(name=>link(group,name)).join(''),storeRoutes.get(route)?.group==='Stock'):names.length?
     '<details class="nav-section" '+((storeRoutes.get(route)?.group||storeMenuGroup)===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>link(group,name)).join('')+'</div></details>':link(group,group)).join('');
 }
@@ -93,6 +93,15 @@ function storeSectionPage(){
 }
 const beforeStoreNavigate=navigate;
 navigate=function(id){
+  const former=hqRoutes.get(id)||storeRoutes.get(id);
+  if(former?.group==='Analytics'){
+    if(former.name.endsWith('Home')){
+      intelDashboardView='home';tabState.reports='Dashboards';return beforeStoreNavigate('reports');
+    }
+    const groupReport=intelGroupReports.find(([,title])=>title===former.name||(former.name==='Users'&&title==='Online registrations'));
+    const reportId=groupReport?.[0]||hqAnalyticsReports[former.name]||Object.keys(serviceTypes).find(k=>serviceTypes[k][0]===former.name);
+    if(reportId)return rOpenReport(reportId);
+  }
   if(id==='store-end-of-day-end-of-day')id='store-venue-end-of-day';
   if(storeRoutes.has(id)&&storeCurrent()){
     const sidebarElement=document.getElementById('sidebar');
