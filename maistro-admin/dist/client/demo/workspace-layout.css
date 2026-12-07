@@ -44,3 +44,6 @@
 .maistro-fullscreen .report-heading .report-name{display:inline}
 @media(max-width:760px){.report-heading .report-name{display:inline}.report-heading .report-expand{margin-inline-start:auto}}
 .maistro-fullscreen .ir-open-data{min-width:0;width:100%}
+
+.roster-week-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.roster-week-tools .roster-expand{white-space:nowrap;margin-left:auto}

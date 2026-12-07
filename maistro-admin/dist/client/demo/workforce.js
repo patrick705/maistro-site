@@ -1,5 +1,5 @@
 navNames.staff='Workforce';
-const workforceLabels={'Team & permissions':'Users','Departments & areas':'Departments','Holidays':'Absences'};
+const workforceLabels={'Schedule':'Roster','Team & permissions':'Users','Departments & areas':'Departments','Holidays':'Absences'};
 const workforceTabs=['Overview','Schedule','Demand forecast','Timesheets','Team & permissions','Departments & areas','Occupations','Permissions Presets','Public Holidays','Holidays'];
 const previousStaffPage=staffPage;
 staffPage=function(){
@@ -18,7 +18,7 @@ staffPage=function(){
       break;
     default:content=previousStaffPage();
   }
-  const tabs=mxTabs('staff',workforceTabs).replace(/>(Team &amp; permissions|Team & permissions|Departments & areas|Holidays)<\/button>/g,(_,name)=>'>'+workforceLabels[name.replace('&amp;','&')]+'</button>');
+  const tabs=mxTabs('staff',workforceTabs).replace(/>(Schedule|Team &amp; permissions|Team & permissions|Departments & areas|Holidays)<\/button>/g,(_,name)=>'>'+workforceLabels[name.replace('&amp;','&')]+'</button>');
   if(content.includes('class="mx-tabs"'))return content.replace(/<div class="mx-tabs"[^>]*>[\s\S]*?<\/div>/,tabs);
   return content.replace(/(<\/div>)(?=<(?:section|div class="(?:card|tablewrap|team-role-selector)))/,'$1'+tabs);
 };

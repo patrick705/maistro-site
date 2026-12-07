@@ -1,6 +1,7 @@
 const rosterLayout={day:0,mode:matchMedia('(max-width:760px)').matches?'day':'week'};
 function rosterSetMode(mode){rosterLayout.mode=mode;render();}
 function rosterSetDay(day){rosterLayout.day=Number(day);render();}
+function rosterExpandLabel(){return maistroScreen.active?'Restore roster':'Expand roster';}
 const previousWorkforcePage=staffPage;
 staffPage=function(){
   if(mx.staff!=='Schedule')return previousWorkforcePage();
@@ -16,11 +17,16 @@ staffPage=function(){
       for(let index=row.cells.length-1;index>=1;index--)if(index!==day+1)row.deleteCell(index);
     }
   }
-  return head('Workforce · Schedule','',actions)+'<section class="workforce-roster '+(showDay?'day-view':'week-view')+'">'+shNav()+controls+content.innerHTML+'</section>';
+  return head('Roster','',actions)+'<section class="workforce-roster '+(showDay?'day-view':'week-view')+'">'+'<div class="roster-week-tools">'+shNav()+'<button type="button" class="btn small roster-expand" aria-pressed="'+maistroScreen.active+'" onclick="maistroToggleScreen()">'+rosterExpandLabel()+'</button></div>'+controls+content.innerHTML+'</section>';
 };
 const originalScreenSync=maistroScreenSync;
 maistroScreenSync=function(){
   originalScreenSync();
+  const rosterButton=document.querySelector('.roster-expand');
+  if(rosterButton){
+    rosterButton.textContent=rosterExpandLabel();
+    rosterButton.setAttribute('aria-pressed',String(maistroScreen.active));
+  }
   document.body.classList.toggle('finance-nav-closed',maistroScreen.active);
   document.querySelectorAll('.report-width-control').forEach(button=>{
     button.setAttribute('aria-pressed',String(maistroScreen.active));button.textContent=maistroScreen.active?'Show menus':'Expand view';
