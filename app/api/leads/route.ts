@@ -1,19 +1,14 @@
+import { formOrigins, formPage, readTraffic } from '@/lib/traffic'
 import { NextResponse } from 'next/server'
 
 import { getWriteClient, isSanityConfigured } from '@/lib/sanity/client'
 
 const MAX_FIELD_LENGTH = 560
 const HUBDECK_TIMEOUT_MS = 8000
-const ALLOWED_FORM_ORIGINS = new Set([
-  'https://maistro-contact.patrick-shan-1947.chatgpt.site',
-  'https://yesmaistro.com',
-  'https://www.yesmaistro.com',
-  'https://maistro-connected.patrick-shan-1947.chatgpt.site',
-])
 
 function isAllowedOrigin(request: Request): boolean {
   const origin = request.headers.get('origin')
-  return !origin || origin === new URL(request.url).origin || ALLOWED_FORM_ORIGINS.has(origin)
+  return !origin || origin === new URL(request.url).origin || formOrigins.has(origin)
 }
 
 function responseHeaders(request: Request): Headers {
@@ -67,6 +62,7 @@ async function forwardToHubdeck({
   message,
   source,
   pageUrl,
+  traffic,
 }: {
   name?: string
   email: string
@@ -76,6 +72,7 @@ async function forwardToHubdeck({
   message?: string
   source: string
   pageUrl: string
+  traffic: ReturnType<typeof readTraffic>
 }): Promise<boolean> {
   const url = process.env.HUBDECK_INBOUND_URL?.trim()
   const token = process.env.HUBDECK_INBOUND_TOKEN?.trim()
@@ -99,7 +96,8 @@ async function forwardToHubdeck({
       message: message || '',
       source,
       pageUrl,
-      referrer: pageUrl,
+      referrer: '',
+      ...traffic,
       contactConsent: false,
       marketingConsent: false,
       consentVersion: '',
@@ -140,7 +138,8 @@ export async function POST(request: Request) {
   const source = normaliseSource(values.source)
   const deliveryMethod = normaliseDeliveryMethod(source, values.deliveryMethod)
   const enteredCompetition = source === 'say-hi' ? Boolean(values.enteredCompetition) : undefined
-  const pageUrl = request.headers.get('referer') || ''
+  const pageUrl = formPage(request, source)
+  const traffic = readTraffic(values.traffic, request)
 
   if (!email) {
     return jsonResponse(request, { error: 'Email is required' }, 400)
@@ -160,6 +159,7 @@ export async function POST(request: Request) {
       message,
       source,
       pageUrl,
+      traffic,
     })
   } catch (err) {
     console.error('[leads] failed to relay lead to Hubdeck:', err)
@@ -172,7 +172,7 @@ export async function POST(request: Request) {
 
   let stored = false
   if (!isSanityConfigured || !process.env.SANITY_API_WRITE_TOKEN) {
-    console.warn('[leads] Sanity is not configured — lead was not stored there:', { name, email, source })
+    console.warn('[leads] Sanity is not configured — lead was not stored there:', { source })
   } else {
     try {
       await getWriteClient().create({
