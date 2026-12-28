@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { SITE_URL } from '@/lib/site'
+import { platformDescription } from '@/lib/solutions'
 
 import { AnalyticsScripts } from '@/components/AnalyticsScripts'
 import { PageBuilder } from '@/components/PageBuilder'
@@ -16,7 +18,7 @@ function heroSubhead(page: { blocks: { _type: string; subhead?: string }[] }): s
 export async function generateMetadata(): Promise<Metadata> {
   const [page, siteSettings] = await Promise.all([getPageBySlug('home'), getSiteSettings()])
   if (!page) return { title: 'Maistro' }
-  return buildMetadata(page.seo, 'Run your whole operation with one AI', heroSubhead(page), siteSettings.seoDefaults)
+  return { ...buildMetadata(page.seo, 'Maistro | Restaurant management software & AI', heroSubhead(page) || platformDescription, siteSettings.seoDefaults), alternates: { canonical: new URL('/', SITE_URL).href } }
 }
 
 export default async function HomePage() {
@@ -30,7 +32,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLdScript(organizationJsonLd(siteSettings, page.seo, heroSubhead(page))),
+          __html: jsonLdScript(organizationJsonLd(siteSettings, page.seo, heroSubhead(page) || platformDescription)),
         }}
       />
       <PageBuilder blocks={page.blocks} navStyle={page.navStyle} navTransparentColor={page.navTransparentColor} />
