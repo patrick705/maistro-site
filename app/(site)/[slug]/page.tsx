@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { SITE_URL } from '@/lib/site'
 
 import { AnalyticsScripts } from '@/components/AnalyticsScripts'
 import { PageBuilder } from '@/components/PageBuilder'
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const { slug } = await params
   const [page, siteSettings] = await Promise.all([getPageBySlug(slug), getSiteSettings()])
   if (!page) return { title: 'Maistro' }
-  return buildMetadata(page.seo, page.title, page.seo?.metaDescription || '', siteSettings.seoDefaults)
+  return { ...buildMetadata(page.seo, page.title, page.seo?.metaDescription || '', siteSettings.seoDefaults), alternates: { canonical: new URL(slug === 'home' ? '/' : '/'+slug, SITE_URL).href }, ...(['home','home-classic','home-3'].includes(slug) ? { robots: { index: false, follow: true } } : {}) }
 }
 
 export default async function CustomPage({ params }: { params: Promise<{ slug: string }> }) {
