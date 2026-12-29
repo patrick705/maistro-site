@@ -12,7 +12,9 @@
    e.preventDefault();const button=form.querySelector('button'),status=document.getElementById('entry-status');if(button.disabled)return;
    button.disabled=true;status.textContent='Opening your demo…';
    try{
-     const r=await fetch('https://maistro-site.vercel.app/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:AbortSignal.timeout(16000),body:JSON.stringify({email:document.getElementById('entry-email').value.trim(),source:'demo-modal',message:'Requested access to the Maistro live demo.'})});
+     let traffic;
+     try { traffic=window.parent.maistroDemoTraffic?.(window); } catch {}
+     const r=await fetch('https://maistro-site.vercel.app/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:AbortSignal.timeout(16000),body:JSON.stringify({traffic,email:document.getElementById('entry-email').value.trim(),source:'demo-modal',message:'Requested access to the Maistro live demo.'})});
      const result=await r.json();if(!r.ok||result.hubdeckStored!==true)throw Error();
      try{sessionStorage.setItem(key,'yes')}catch{}form.reset();dialog.close();
    }catch{status.textContent='We couldn’t open the demo. Check your email address and try again.';button.disabled=false}

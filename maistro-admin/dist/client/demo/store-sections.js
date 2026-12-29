@@ -34,7 +34,7 @@ function storeNavigation(){
   };
   return '<p class="navlabel mx-nav-label">'+esc(store.name)+' · Store</p>'+Object.entries(storeSections).filter(([group])=>group!=='Analytics'&&group!=='Customers').map(([group,names])=>group==='Stock'?
     stockNavigation(names.map(name=>link(group,name)).join(''),storeRoutes.get(route)?.group==='Stock'):names.length?
-    '<details class="nav-section" '+((route==='staff'?'Workforce':storeRoutes.get(route)?.group||storeMenuGroup)===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>group==='Workforce'&&storeLinks.Workforce[name]?teamLink(name,storeLinks.Workforce[name][1]):link(group,name)).join('')+(group==='Workforce'?teamLinks.map(pair=>teamLink(...pair)).join(''):'')+'</div></details>':link(group,group)).join('');
+    '<details class="nav-section" '+((route==='staff'?'Workforce':storeRoutes.get(route)?.group||storeMenuGroup)===group?'open':'')+'><summary>'+icon('list')+'<span>'+esc(group)+'</span>'+icon('down')+'</summary><div class="nav-children">'+names.map(name=>group==='Workforce'&&storeLinks.Workforce[name]?teamLink(name,storeLinks.Workforce[name][1]):link(group,name)).join('')+(group==='Workforce'?adminTrainingItem()+teamLinks.map(pair=>teamLink(...pair)).join(''):'')+'</div></details>':link(group,group)).join('');
 }
 const storeLinks={
   Menu:{Home:['menu','Dashboard'],Categories:['menu','Categories'],Products:['menu','Products'],Customisations:['menu','Customisations'],'Price Schedules':['menu','Price book'],'Menu Analysis':['menu','Dashboard']},

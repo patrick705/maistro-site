@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tasks &amp; Checks · Maistro</title><link rel="stylesheet" href="tasks.css?v=1"></head>
+<body>
+<header><div class="wrap row"><strong>Maistro</strong><a href="/admin/">← Back to Admin</a></div></header>
+<main class="wrap">
+<div class="row heading"><div><small>WORKFORCE</small><h1>Tasks &amp; Checks</h1></div><div class="row"><select id="venue" aria-label="Venue"></select><button id="new">+ New task</button></div></div>
+<div class="panel dark" id="auth"><h2>Staff administration access</h2><p>Unlock to manage live tasks for this venue or explore a separate practice board.</p><form id="unlock"><input aria-label="Staff administration code" type="password" placeholder="Access code" autocomplete="current-password" required><button>Unlock tasks</button><a href="?practice=1">Try practice board →</a></form></div>
+<div id="demo" class="panel dark" hidden><div class="row"><div><b>Practice board · Soho</b><p>Only saved in this tab. Try a Floor task for Aoife Byrne.</p></div><a href="/staff/app/?tasks=1&amp;practice=1">View as Aoife →</a><a href="./">Exit practice</a></div></div>
+<div id="alert" role="status"></div>
+<div id="metrics"></div>
+<div class="columns">
+<section id="builder" class="panel"><div class="row"><small>CREATE A TASK</small><button class="link" id="reset">Clear</button></div>
+<form id="create">
+<label>Start with<select id="template"><option value="">Blank task</option><option>Opening checks</option><option>Fridge temperature</option><option>Delivery check</option><option>Closing checks</option><option>Shift handover</option></select></label>
+<label>Task name<input name="title" maxlength="100" placeholder="e.g. Set up the front bar" required></label>
+<fieldset><legend>Assign to</legend><div class="segments"><label><input type="radio" name="scope" value="venue" checked>Venue</label><label><input type="radio" name="scope" value="department">Department</label><label><input type="radio" name="scope" value="person">Staff member</label></div>
+<select name="target" aria-label="Select assignee" hidden></select>
+<div id="audience"></div>
+<label id="completion">Completion<select name="each"><option value="shared">One person completes for the group</option><option value="each">Everyone completes separately</option></select></label></fieldset>
+<label>Checklist · one step per line<textarea name="steps" rows="4" placeholder="Check the booking list&#10;Set tables&#10;Brief the team"></textarea></label>
+<label>Due date &amp; time · Dublin / London<input name="due" type="datetime-local" required></label>
+<div class="pair"><label>Repeat<select name="repeat"><option value="0">Once</option><option value="1">Daily</option><option value="7">Weekly</option></select></label><label id="countLabel" hidden>Occurrences<input type="number" name="count" value="7" min="2" max="28"></label></div>
+<div class="pair"><label>Evidence<select name="proof"><option value="none">Tick off checks</option><option value="note">Written note</option><option value="reading">Number</option></select></label><label id="units" hidden>Unit<input name="unit" placeholder="°C" maxlength="16"></label></div>
+<label class="toggle"><input type="checkbox" name="review" checked> Require manager sign-off</label>
+<button id="assign" disabled>Assign task</button><p id="feedback" role="status"></p></form></section>
+<section class="panel board"><div class="row"><h2>Venue activity</h2><button class="link" id="refresh">↻ Refresh</button></div>
+<div class="row filters"><select id="filter" aria-label="Status filter"><option>All statuses</option><option>Open</option><option>Overdue</option><option>Review</option><option>Issue</option><option>Done</option></select><select id="scopeFilter" aria-label="Assignment filter"><option value="">All assignments</option><option value="venue">Whole venue</option><option value="department">Department</option><option value="person">Staff member</option></select></div>
+<div id="list"></div></section></div></main>
+<script src="/demo/london-stores.js"></script><script src="core.js?v=1"></script><script src="admin.js?v=1"></script></body></html>

@@ -28,6 +28,19 @@ function stockNavigation(children='',scopeActive=false){
   return `<details class="nav-section" ${active?'open':''}><summary>${icon('stock')}<span>Stock</span>${icon('down')}</summary><div class="nav-children"><button class="navitem ${dashboard?'active':''}" onclick="mxGo('stock','Overview')">${icon('chart')}<span>Dashboard</span></button>${children}</div></details>`;
 }
 let menuStudioExpanded;
+function adminTrainingItem(){
+ const active=new URLSearchParams(location.search).get('adminTraining')==='1'
+ if(!active)return ''
+ return `<button class="navitem" style="white-space:normal;line-height:1.28;text-align:left;min-height:44px;height:auto" onclick="openAdminTasks()">${icon('check')}<span>Tasks &amp; Checks</span></button><button class="navitem" style="white-space:normal;line-height:1.28;text-align:left;min-height:44px;height:auto" onclick="openAdminTraining()">${icon('staff')}<span>Training &amp; Procedures</span></button>`
+}
+function openAdminTasks(){
+ const id=typeof storeCurrent==='function'?storeCurrent()?.id:null
+ window.parent.location.href='/admin/tasks/'+(id?'?venue='+encodeURIComponent(id):'')
+}
+function openAdminTraining(){
+ const id=typeof storeCurrent==='function'?storeCurrent()?.id:null
+ window.parent.location.href='/admin/training/'+(id?'?venue='+encodeURIComponent(id):'')
+}
 decisionNavigation=function(){
   const item=(k,label,ic,tab='',extra='')=>`<button class="navitem ${route===k&&(!tab||mx[k]===tab)?'active':''}" onclick="${tab?`mxGo('${k}','${tab}')`:`navigate('${k}')`}">${icon(ic)}<span>${label}</span>${extra}</button>`;
   const group=(title,ic,html,keys)=>{
@@ -37,10 +50,10 @@ decisionNavigation=function(){
     return `<details class="nav-section" ${open?'open':''}><summary${remember}>${icon(ic)}<span>${title}</span>${icon('down')}</summary><div class="nav-children">${html}</div></details>`;
   };
   $('#sidebar').innerHTML=`<button class="logo" onclick="navigate('home')">M<span>ai</span>stro<sup>BUSINESS OS</sup></button><div class="workspace"><div class="initial">LK</div><div><b>The Local Kitchen</b><small>Workspace</small></div></div>
-  <p class="navlabel">COMMAND CENTRE</p>${item('home','Live','home')}${item('forecasts','Forecasts','trend')}${item('decisions','Plans & decisions','ai','',`<span class="count">${decisionPending().length}</span>`)}
+  <p class="navlabel">COMMAND CENTRE</p>${item('home','Live','home')}${adminTrainingItem()}${item('forecasts','Forecasts','trend')}${item('decisions','Plans & decisions','ai','',`<span class="count">${decisionPending().length}</span>`)}
   ${group('Intel','chart',`<button class="navitem ${route==='reports'&&(tabState.reports||'Dashboards')==='Dashboards'?'active':''}" onclick="tabState.reports='Dashboards';navigate('reports')">${icon('chart')}<span>Dashboards</span></button><button class="navitem ${route==='reports'&&tabState.reports==='Report library'||route.startsWith('intelligence_')&&!['intelligence_ask','intelligence_sources'].includes(route)?'active':''}" onclick="irReportId='';reportState.library='All reports';tabState.reports='Report library';navigate('reports')">${icon('list')}<span>Reports</span></button>`+item('intelligence_sources','Sources & definitions','channels'),['reports','intelligence_ask','intelligence_financial','intelligence_staff','intelligence_stock','intelligence_kitchen','intelligence_drivers','intelligence_sources'])}
   ${item('voice','Voice AI','voice')}
-  ${typeof storeNavigation==="function"?storeNavigation():""}${typeof hqNavigation==="function"?hqNavigation():""}<p class="navlabel mx-nav-label">BACK OFFICE</p>${(typeof isHeadOffice==='function' && isHeadOffice()) || (typeof storeCurrent==='function' && storeCurrent())?'':stockNavigation()}${typeof storeCurrent==='function'&&storeCurrent()?'':group('Workforce','staff',[['Overview','Overview'],['Users','Team & permissions'],['Departments','Departments & areas'],['Occupations','Occupations'],['Permissions Presets','Permissions Presets'],['Public Holidays','Public Holidays'],['Absences','Holidays'],['Roster','Schedule'],['Demand forecast','Demand forecast'],['Timesheets','Timesheets']].map(([label,tab])=>item('staff',label,'staff',tab)).join(''),['staff'])}
+  ${typeof storeNavigation==="function"?storeNavigation():""}${typeof hqNavigation==="function"?hqNavigation():""}<p class="navlabel mx-nav-label">BACK OFFICE</p>${(typeof isHeadOffice==='function' && isHeadOffice()) || (typeof storeCurrent==='function' && storeCurrent())?'':stockNavigation()}${typeof storeCurrent==='function'&&storeCurrent()?'':group('Workforce','staff',adminTrainingItem()+[['Overview','Overview'],['Users','Team & permissions'],['Departments','Departments & areas'],['Occupations','Occupations'],['Permissions Presets','Permissions Presets'],['Public Holidays','Public Holidays'],['Absences','Holidays'],['Roster','Schedule'],['Demand forecast','Demand forecast'],['Timesheets','Timesheets']].map(([label,tab])=>item('staff',label,'staff',tab)).join(''),['staff'])}
   ${group('Menu Studio','menu',item('menu','Dashboard','chart','Dashboard')+item('menu','Products','menu','Products')+item('menu','Product Library','search','Product Library')+item('menu','Customisations','plus','Customisations')+item('menu','Meal deals','menu','Meal deals')+item('menu','Price book','billing','Price book')+item('menu','Categories','list','Categories')+(typeof isHeadOffice==='function' && isHeadOffice()?item('hq-menu-sync-menu-sync','Menu sync','menu'):''),['menu','menu_command','hq-menu-sync-menu-sync'])}
   ${group('Store Devices','signage',item('kitchen','Kitchen','kitchen')+item('pos','POS','billing')+item('kiosk','Kiosks','signage')+item('signage','Digital signage','signage')+item('devices','Devices & screens','settings'),['kitchen','pos','kiosk','signage','devices'])}
   ${group('Online & delivery','channels',item('driver','Drivers & dispatch','driver')+item('online','Direct online','channels')+item('partners','Partner channels','channels','',partnerEnabled()?'':'<span class="nav-upgrade">$49</span>'),['online','partners','channels','driver'])}

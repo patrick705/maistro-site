@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maistro • Bar stocktake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#102c2b;font:16px system-ui,sans-serif}header,nav,.row,.tabs,button,.actions{display:flex;align-items:center;gap:10px}header{background:#102e2e;color:white}nav,main{width:min(1020px,93%);margin:auto}nav{height:70px}strong.logo{font-size:25px;letter-spacing:-1.6px}.logo i{color:#54e2c6;font-style:normal}.sp{flex:1}button,input,select{font:inherit;border:1px solid #d6e0de;border-radius:11px;background:white;color:inherit;padding:12px;min-width:0}button{cursor:pointer;justify-content:center;font-size:14px;font-weight:650}button:hover{filter:brightness(.94)}button:disabled{opacity:.5}nav button{background:transparent;border:none;color:#c3d6d3}nav .on{background:#29504e;color:white}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.5px;margin:0}h2{font-size:21px;margin:0;letter-spacing:-.6px}.head{margin:28px 0 20px}small,p,.note{font-size:14px;color:#526b67;line-height:1.5}p{margin:6px 0 14px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}section{border:1px solid #dfe7e5;background:white;border-radius:22px;overflow:hidden;padding:24px}.studio{background:#152e31;padding:0;position:relative;color:white;display:flex;flex-direction:column}.stage{position:relative;flex:1;min-height:440px;overflow:hidden}canvas{position:absolute;width:100%;height:100%}.badge{position:absolute;top:15px;left:15px;background:#102625df;padding:7px 12px;border-radius:30px;font-size:13px;color:#dcfff7;pointer-events:none}.guide{position:absolute;left:9%;width:82%;height:40px;transform:translateY(-50%);touch-action:none;cursor:ns-resize;display:flex;align-items:center;justify-content:space-between;font-size:12px}.guide:before{position:absolute;content:'';width:100%;border-top:1px dashed white;opacity:.8}.guide span,.guide b{z-index:1;background:#1f3b39;padding:5px 8px;border-radius:7px}.guide b{font-size:17px;padding:3px 9px}#level:before{border:1px solid #49ffdb;opacity:1;box-shadow:0 0 10px #32ffd3}#level span,#level b{background:#5efbd8;color:#072e28;font-size:15px;font-weight:bold}.actions{padding:14px;background:#102e2e}.actions button{flex:1;background:#244544;color:white;border:0}.actions button:first-child{background:#5df0ce;color:#0c312b;flex:1.35}label{display:block;font-weight:620;font-size:14px;margin:16px 0 6px}input,select{width:100%;font-size:16px;font-weight:450;margin-top:6px}.row label{flex:1}.result{margin:20px 0;background:#e6f8f2;padding:16px;border-radius:14px}.result strong{font-size:32px;letter-spacing:-1.3px}.result b{font-size:22px;color:#007460}input[type=range]{accent-color:#008b75;padding:0;margin:13px 0;cursor:pointer}.primary{background:#007661;color:white;border:none;width:100%;font-size:16px;padding:15px}.plain{background:none;color:#00735e;border:0;padding:7px 0}.note{margin-top:12px;text-align:center}main{padding-bottom:32px}svg{width:19px;height:19px}#entries>div{border-top:1px solid #dde7e3;padding:16px 0;overflow-wrap:anywhere}#entries button{padding:8px}#entries .sp{min-width:0}.danger{color:#a53627}summary{cursor:pointer;color:#006756;font-size:14px}details{margin-top:16px}[hidden]{display:none!important}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:12px}.stage{height:clamp(295px,42svh,420px);min-height:0;flex:auto}.head{margin:16px 0 12px}nav{height:60px;gap:0}nav button{padding:10px}section{padding:17px}.actions{padding:10px}.actions button{padding:11px 5px}.guide{left:4%;width:92%}.badge{top:8px;left:9px;font-size:12px;padding:5px 9px}.guide span{padding:3px 6px}.head button{font-size:13px}label{margin-top:10px}.result{margin:14px 0}.logo{margin-right:auto}.wide{display:none}}
+</style><link rel="stylesheet" href="shelf.css?v=7">
+<header><nav><strong class="logo">ma<i>i</i>stro</strong><span class="sp"></span><button id="scanTab" class="on">Scanner</button><button id="listTab">Stocktake <span id="cnt">0</span></button></nav></header>
+<main>
+<div class="aiHint"><b>✦ AI label scan</b><span>Auto contrast &amp; tilt · On device</span></div><div id="mode"><button id="solo" aria-pressed="true">Single bottle</button><button id="batch" aria-pressed="false">Scan shelf</button><button id="weigh" aria-pressed="false">Barcode &amp; weigh</button><button id="talk" aria-pressed="false">Voice count</button></div>
+<div id="assisted" hidden>
+<div class="row head"><h1 id="assistTitle" class="sp">Weigh a bottle</h1></div>
+<div class="assistGrid">
+<section>
+<div id="barcodeBox">
+<h2>Identify the bottle</h2>
+<p>Photograph the barcode straight on, with the bars upright. You can also use a handheld scanner.</p>
+<input hidden id="barcodeImage" type="file" accept="image/*" capture="environment">
+<button id="readCode" class="primary">Scan barcode</button>
+<label>Barcode <input id="ean" type="text" inputmode="numeric" placeholder="Scan or enter digits" maxlength="18"></label>
+<p id="lookup" role="status">New codes need a product name and size once.</p>
+</div>
+<h2 id="speechTitle">Speak your count</h2>
+<p id="sayHint"></p>
+<button id="mic">Start listening</button>
+<p id="privacy">Your browser may send audio to its speech service. You can type or use keyboard dictation instead.</p>
+<div class="row"><input aria-label="Spoken count or weight" id="phrase" placeholder="Six full Jameson and a half"><button id="applyCount">Use</button></div>
+<p id="heard" role="status"></p>
+</section>
+<section>
+<h2>Check details</h2>
+<div class="row"><label class="sp">Product<input id="itemName" list="catalog" maxlength="100" placeholder="Brand and variant"></label><label style="width:34%">Size (ml)<input type="number" id="capacity" inputmode="numeric" min="1" max="50000"></label></div>
+<div id="scaleFields">
+<label>Scale reading (g)<input id="gross" type="number" inputmode="decimal" placeholder="Bottle plus liquid"></label>
+<details open id="calibration"><summary>Reference weights</summary><p>Weigh the same bottle type empty and full, with identical caps or pourers. Zero the scale first.</p>
+<div class="row"><label class="sp">Empty (g)<input type="number" id="tare" inputmode="decimal"></label><label class="sp">Full (g)<input type="number" id="sealed" inputmode="decimal"></label></div>
+<button id="remember">Save barcode &amp; weights</button></details>
+</div>
+<label id="qtyBox" hidden>Bottles, including partials<input type="number" id="spokenQty" inputmode="decimal" min="0.01" max="100" step="0.01"></label>
+<div id="estimate" role="status"></div>
+<button class="primary" id="commitCount" disabled>Add to stocktake</button>
+<p id="confirmed" role="status"></p>
+</section>
+</div></div>
+<div id="shelf" hidden>
+<div class="row head"><h1 class="sp">Scan shelf</h1><button id="example">Try shelf sample</button></div>
+<section>
+<div id="scene"><canvas id="shelfPhoto"></canvas><div id="pins"></div></div>
+<p id="message" role="status">Frame one row straight on, with caps near the top and bases near the bottom. Keep liquid lines visible.</p><details class="adjustment" hidden><summary>View adjusted image</summary><canvas id="shelfAdjust"></canvas></details>
+<div class="row sources"><button id="take">Scan shelf</button><button id="browse">Choose photo</button></div>
+<input hidden id="takeFile" type="file" accept="image/*" capture="environment"><input hidden id="browseFile" type="file" accept="image/*">
+</section>
+<section id="reviewShelf" hidden><div class="row"><h2 class="sp" id="amount"></h2><button id="full">All full</button></div>
+<div id="levelSummary" role="status"></div><p>Review every estimate. Labels, dark glass and reflections can hide the liquid. Tap a missed label to add it.</p>
+<div id="cards"></div><button id="saveShelf" class="primary">Add to stocktake</button><p id="summary" role="status"></p></section>
+</div><div id="scanner"><div class="row head"><h1 class="sp">Bottle scanner</h1><button id="reset">Try sample</button></div>
+<div class="grid"><section class="studio"><div class="stage" id="stage"><canvas id="cv"></canvas><div class="badge" id="badge">Sample bottle</div>
+<div class="guide" id="topline"><span>Full</span><b>↕</b></div><div class="guide" id="bottomline"><span>Base</span><b>↕</b></div><div class="guide" id="level"><span id="pct"></span><b>↕</b></div></div>
+<div class="actions"><button id="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h5l2-3h4l2 3h5v15H3Z"/><circle cx="12" cy="13" r="4"/></svg>Scan bottle</button><button id="upload">Choose photo</button></div></section>
+<section><div class="row"><h2 class="sp">Bottle details</h2><button class="plain" id="manual">Manual entry</button></div>
+<p id="status" role="status"></p><details class="adjustment" hidden><summary>View adjusted image</summary><canvas id="singleAdjust"></canvas></details>
+<label>Label<input id="product" list="catalog" maxlength="100" placeholder="Brand and product"></label><datalist id="catalog"></datalist>
+<div class="row"><label>Size (ml)<input type="number" id="size" inputmode="numeric" min="1" max="50000"></label><label>Shape<select id="shape"><option value=".74">Standard</option><option value=".6">Long neck</option><option value=".87">Short neck</option><option value="1">Straight sides</option></select></label></div>
+<div class="result"><div class="row"><strong class="sp" id="ml"></strong><b id="percent"></b></div><input id="range" type="range" min="0" max="100" aria-label="Percentage full"><div class="row"><small class="sp">Empty</small><small id="serves"></small><small>Full</small></div></div>
+<button class="primary" id="save">Add to stocktake</button><div class="note" id="feedback" role="status"></div>
+<details><summary>How to get a good reading</summary><p>Centre one upright bottle, straight on, with its cap and base just inside the photo. Use a bright, plain background. Keep the label sharp. Drag Full to the original fill height and Base to the inside bottom. Move the green line to the liquid surface. If the label blocks it, turn the bottle and use the side photo option below.</p><p>Shape estimates use a narrower neck above a tapered shoulder. For opaque bottles use the slider or a known quantity. Check every estimate before saving. Counts are stored in this browser only.</p></details>
+<button id="side" class="plain" hidden>Take side photo • keep label</button>
+</section></div></div>
+<div id="log" hidden><div class="row head"><h1 class="sp">Stocktake</h1><button id="csv">Export CSV</button></div><section><h2 id="total"></h2><p>Saved on this browser • estimated quantities</p><div id="entries"></div><div class="row"><button id="another">Scan another</button><div class="sp"></div><button class="danger" id="clearAll">Clear count</button></div></section></div></main>
+<input hidden id="snap" type="file" accept="image/*" capture="environment"><input hidden id="file" type="file" accept="image/*">
+<script src="tesseract.min.js"></script><script src="app.js?v=7"></script><script src="count-tools.js"></script><script src="assisted.js?v=2"></script></html>

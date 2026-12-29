@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700">
+<defs>
+<radialGradient id="bg"><stop stop-color="#587973"/><stop offset="1" stop-color="#152e31"/></radialGradient>
+<linearGradient id="glass"><stop stop-color="#06100c"/><stop offset=".04" stop-color="#bcdbbd"/><stop offset=".09" stop-color="#1b271e"/><stop offset=".19" stop-color="#d5ecd4" stop-opacity=".45"/><stop offset=".26" stop-color="#10221a" stop-opacity=".4"/><stop offset=".54" stop-color="#567569" stop-opacity=".4"/><stop offset=".83" stop-color="#13211a"/><stop offset=".92" stop-color="#aecabb"/><stop offset="1" stop-color="#080f09"/></linearGradient>
+<linearGradient id="liq"><stop stop-color="#240c01"/><stop offset=".12" stop-color="#813207"/><stop offset=".3" stop-color="#e78b17"/><stop offset=".55" stop-color="#ac4a04"/><stop offset=".86" stop-color="#612000"/><stop offset="1" stop-color="#270900"/></linearGradient>
+<linearGradient id="paper"><stop stop-color="#98845f"/><stop offset=".24" stop-color="#fff3d4"/><stop offset=".65" stop-color="#f8eaca"/><stop offset="1" stop-color="#867453"/></linearGradient>
+<path id="b" d="M259 63H341L345 176Q349 199 391 217Q435 234 435 282V606Q435 651 406 652Q300 665 194 652Q165 650 165 606V282Q165 234 209 217Q251 199 255 176Z"/>
+<filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="600" height="700" fill="url(#bg)"/><ellipse cx="300" cy="657" rx="178" ry="17" filter="url(#blur)" opacity=".6"/>
+<use href="#b" fill="url(#glass)" stroke="#071d19" stroke-width="4"/>
+<path d="M176 334H424V612Q423 643 300 635Q175 643 176 612Z" fill="url(#liq)"/>
+<ellipse cx="300" cy="334" rx="124" ry="5" fill="#ffb745"/>
+<path d="M254 42Q300 33 346 42V140Q300 148 254 140Z" fill="url(#liq)"/><path d="M254 45H346M254 51H346M254 89H346M254 135H346" stroke="#efbc71" stroke-width="3"/>
+<path d="M168 378Q300 394 432 378V569Q300 593 168 569Z" fill="url(#paper)"/>
+<g fill="#203932" text-anchor="middle" font-family="Georgia,serif"><text x="300" y="426" font-size="17" letter-spacing="5">DUBLIN</text><text x="300" y="474" font-weight="bold" font-size="44">HARBOUR</text><text x="300" y="509" font-size="19" letter-spacing="2">IRISH WHISKEY</text><text x="300" y="552" font-size="20">700 ml</text><text x="300" y="122" fill="#fff1ce" font-size="26">H</text></g>
+<path d="M273 149L270 186Q263 211 214 232Q188 245 188 284V367M188 581V611M407 258V364" stroke="white" opacity=".47" fill="none" stroke-width="8" stroke-linecap="round"/>
+<path d="M196 644Q300 657 404 644" stroke="#ffe0a4" stroke-width="4" fill="none"/></svg>
